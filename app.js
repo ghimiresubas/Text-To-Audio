@@ -5,18 +5,18 @@ const script = $("#script"), language = $("#language"), voice = $("#voice"), sty
 const generate = $("#generate"), stop = $("#stop"), status = $("#status"), player = $("#player");
 const voices = {
  "ne-NP":[
-  {id:"nepali",name:"Nepali · Classic",note:"Larger neural model · best available quality",quality:"classic"},
-  {id:"nepali-nano",name:"Nepali · Compact",note:"Small neural model · faster to download",quality:"compact"}
+  {id:"nepali",name:"Nepali · Classic",note:"Neural voice · larger model",quality:"classic"},
+  {id:"ne-nano",name:"Nepali · Nano",note:"Small neural voice · quick first download",quality:"compact"}
  ],
  "hi-IN":[
   {id:"hindi",name:"Hindi · Classic",note:"Larger neural model · best available quality",quality:"classic"},
-  {id:"hindi-nano",name:"Hindi · Compact",note:"Small neural model · faster to download",quality:"compact"}
+  {id:"hi-nano",name:"Hindi · Nano",note:"Small neural voice · quick first download",quality:"compact"}
  ],
  "en-US":[
-  {id:"amy",name:"Amy · Classic",note:"English neural speaker · naturalness benchmark leader",quality:"classic"},
-  {id:"kristin",name:"Kristin · Classic",note:"English neural speaker",quality:"classic"},
+  {id:"amy",name:"Amy · Classic",note:"English neural voice · strongest published naturalness score in this model family",quality:"classic"},
+  {id:"kristin",name:"Kristin · Classic",note:"English neural voice",quality:"classic"},
   {id:"hfc",name:"HFC · Classic",note:"English neural speaker",quality:"classic"},
-  {id:"amy-nano",name:"Amy · Compact",note:"Small English neural model",quality:"compact"},
+  {id:"amy-nano",name:"Amy · Compact",note:"Compact English neural voice",quality:"compact"},
   {id:"kristin-nano",name:"Kristin · Compact",note:"Small English neural model",quality:"compact"},
   {id:"hfc-nano",name:"HFC · Compact",note:"Small English neural model",quality:"compact"}
  ]
@@ -114,8 +114,8 @@ async function createAudio(text,save=true){
    setStatus("Generating voice · "+(i+1)+" of "+chunks.length+" parts…");
    $("#progressFill").style.width=Math.round(i/chunks.length*100)+"%";
    const result=await engine.synthesize(chunks[i],{voice:voice.value});
-   const pcm=result?.samples;
-   const sr=Number(result?.sampleRate);
+   const pcm=result?.pcm ?? result?.samples;
+   const sr=Number(result?.sr ?? result?.sampleRate);
    if(!pcm||!pcm.length)throw new Error("The speech engine returned no audio samples.");
    if(!Number.isFinite(sr)||sr<=0)throw new Error("The speech engine returned an invalid audio sample rate.");
    if(sampleRate===null)sampleRate=sr;else if(sampleRate!==sr)throw new Error("The selected voice returned inconsistent audio sample rates.");

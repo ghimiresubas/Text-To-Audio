@@ -1,4 +1,5 @@
-import { SanoTTS } from "https://esm.sh/sanotts-web@0.4.1";
+// Load the UI first; a CDN/import failure must not leave the voice selector empty.
+let SanoTTS = null;
 const $ = (s) => document.querySelector(s);
 const script = $("#script"), language = $("#language"), voice = $("#voice"), style = $("#style"), speed = $("#speed");
 const generate = $("#generate"), stop = $("#stop"), status = $("#status"), player = $("#player");
@@ -64,8 +65,42 @@ function toWav(samples,sampleRate){
 }
 function fileName(){const base=script.value.trim().slice(0,36).replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").toLowerCase();return (base||"text-to-audio")+".wav"}
 async function loadEngine(){
- try{setStatus("Loading the free neural speech engine…");engine=await SanoTTS.load();$("#engineStatus").textContent="Neural engine ready";$("#engineDot").style.background="#6be3a6";generate.disabled=false;setStatus("Ready. Add your script and generate audio.");}
- catch(error){console.error(error);$("#engineStatus").textContent="Engine could not load";$("#engineDot").style.background="#ff9b87";setStatus("Could not load the speech engine. Check your internet connection and reload.");}
+ setStatus("Loading the free neural speech engine…");
+ $("#engineStatus").textContent="Loading neural engine…";
+ $("#engineDot").style.background="#f4c77c";
+ const importUrls=[
+  "https://esm.sh/sanotts-web@0.4.1?bundle",
+  "https://cdn.jsdelivr.net/npm/sanotts-web@0.4.1/+esm"
+ ];
+ let importError=null;
+ for(const url of importUrls){
+  try{
+   const module=await import(url);
+   if(module?.SanoTTS){SanoTTS=module.SanoTTS;break}
+   importError=new Error("The speech package did not expose SanoTTS.");
+  }catch(error){importError=error;console.warn("Could not load speech module from",url,error)}
+ }
+ if(!SanoTTS){
+  console.error(importError);
+  $("#engineStatus").textContent="Voice engine unavailable";
+  $("#engineDot").style.background="#ff9b87";
+  setStatus("Voice engine could not load. Check your internet connection, then reload this page. Your voice choices are still available.");
+  generate.disabled=true;
+  return;
+ }
+ try{
+  engine=await SanoTTS.load();
+  $("#engineStatus").textContent="Neural engine ready";
+  $("#engineDot").style.background="#6be3a6";
+  generate.disabled=false;
+  setStatus("Ready. Add your script, choose a voice model, and generate audio.");
+ }catch(error){
+  console.error("SanoTTS engine initialization failed:",error);
+  $("#engineStatus").textContent="Engine could not start";
+  $("#engineDot").style.background="#ff9b87";
+  setStatus("Voice engine setup failed: "+(error?.message||"Please reload and try again."));
+  generate.disabled=true;
+ }
 }
 async function createAudio(text,save=true){
  if(!engine){setStatus("The voice engine is still loading.");return}
@@ -120,4 +155,6 @@ stop.addEventListener("click",()=>{token++;busy=false;player.pause();generate.di
 $("#download").addEventListener("click",()=>{if(!generatedBlob)return;const url=URL.createObjectURL(generatedBlob),anchor=document.createElement("a");anchor.href=url;anchor.download=fileName();document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
 $("#year").textContent=new Date().getFullYear();
 updateVoices();
+// Keep model options available even while the neural engine downloads.
+updateVoiceNote();
 loadEngine();

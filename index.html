@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10131d">
-  <meta name="description" content="Turn Nepali and English text into natural speech.">
+  <meta name="description" content="Turn Nepali, English and Hindi text into natural speech.">
   <title>Text to Audio — Natural voice studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
     <section class="hero">
       <div class="eyebrow"><span class="spark">✦</span> YOUR WORDS, SPOKEN NATURALLY</div>
       <h1>Give your text<br><span>a voice.</span></h1>
-      <p class="hero-copy">Turn Nepali and English writing into speech with a simple, focused voice studio.</p>
+      <p class="hero-copy">Turn Nepali, English and Hindi writing into speech with a simple, focused voice studio.</p>
     </section>
     <section class="studio" id="studio">
       <div class="studio-heading"><div><div class="section-kicker">VOICE WORKSPACE</div><h2>Text to speech</h2></div><div class="live-status"><span></span> Ready to create</div></div>
@@ -32,16 +32,16 @@
           <div class="editor-footer"><button class="text-action" id="sample">↗ Load sample</button><button class="text-action" id="clear">Clear text</button></div>
         </div>
         <aside class="settings-panel">
-          <div class="setting-group"><label class="setting-label" for="language">LANGUAGE</label><div class="select-wrap"><select id="language"><option value="ne-NP">नेपाली (Nepali)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select><span>⌄</span></div></div>
-          <div class="setting-group"><label class="setting-label" for="voice">VOICE</label><div class="select-wrap"><select id="voice"><option value="">System default voice</option></select><span>⌄</span></div><p class="hint" id="voiceHint">Available voices depend on your device and browser.</p></div>
+          <div class="setting-group"><label class="setting-label" for="language">LANGUAGE</label><div class="select-wrap"><select id="language"><option value="ne-NP">नेपाली (Nepali)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">हिन्दी (Hindi)</option></select><span>⌄</span></div></div>
+          <div class="setting-group"><label class="setting-label" for="voiceGender">VOICE STYLE</label><div class="select-wrap"><select id="voiceGender"><option value="all">All voices</option><option value="female">Female voice</option><option value="male">Male voice</option></select><span>⌄</span></div></div><div class="setting-group"><label class="setting-label" for="voice">VOICE</label><div class="select-wrap"><select id="voice"><option value="">System default voice</option></select><span>⌄</span></div><p class="hint" id="voiceHint">Available voices depend on your device and browser.</p></div>
           <div class="setting-group"><div class="range-title"><label class="setting-label" for="speed">SPEAKING SPEED</label><strong id="speedValue">1.0×</strong></div><input id="speed" type="range" min="0.6" max="1.5" step="0.1" value="1"><div class="range-ends"><span>Slow</span><span>Fast</span></div></div>
           <div class="setting-group"><div class="range-title"><label class="setting-label" for="pitch">PITCH</label><strong id="pitchValue">1.0</strong></div><input id="pitch" type="range" min="0.7" max="1.4" step="0.1" value="1"><div class="range-ends"><span>Low</span><span>High</span></div></div>
         </aside>
       </div>
       <div class="action-row"><div class="status-copy" id="status">Enter text above to begin.</div><div class="actions"><button class="secondary-btn" id="stop" disabled>■ Stop</button><button class="primary-btn" id="speak"><span>▶</span> Generate speech</button></div></div>
-      <div class="notice"><span>ⓘ</span><p><b>About audio export:</b> Speech playback uses voices installed in your browser/device. Direct MP3 export will be added after connecting a compatible speech-generation service; this preview does not create an MP3 file.</p></div>
+      <div class="notice"><span>ⓘ</span><p><b>About audio export:</b> Choose Nepali, English or Hindi, then filter available voices by male or female style. Voice availability depends on your browser/device. Direct MP3 export will be added after connecting a compatible speech-generation service; this preview does not create an MP3 file.</p></div>
     </section>
-    <section class="how" id="how"><div class="section-kicker">SIMPLE BY DESIGN</div><h2>From text to voice in three steps.</h2><div class="steps"><article><span>01</span><h3>Add your text</h3><p>Write or paste a script in Nepali or English.</p></article><article><span>02</span><h3>Choose a voice</h3><p>Select an available voice and adjust speed and pitch.</p></article><article><span>03</span><h3>Listen</h3><p>Preview the spoken result right in your browser.</p></article></div></section>
+    <section class="how" id="how"><div class="section-kicker">SIMPLE BY DESIGN</div><h2>From text to voice in three steps.</h2><div class="steps"><article><span>01</span><h3>Add your text</h3><p>Write or paste a script in Nepali, English or Hindi.</p></article><article><span>02</span><h3>Choose a voice</h3><p>Select an available voice and adjust speed and pitch.</p></article><article><span>03</span><h3>Listen</h3><p>Preview the spoken result right in your browser.</p></article></div></section>
   </main>
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">T<span>·</span>A</span><span>TEXT <b>TO AUDIO</b></span></a><span>Made for words that deserve to be heard.</span><span>© <span id="year"></span> Text to Audio</span></footer>
   <script src="app.js"></script>

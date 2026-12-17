@@ -6,11 +6,11 @@ const generate = $("#generate"), stop = $("#stop"), status = $("#status"), playe
 const voices = {
  "ne-NP":[
   {id:"nepali",name:"Nepali · Classic",note:"Larger neural model · best available quality",quality:"classic"},
-  {id:"ne-nano",name:"Nepali · Compact",note:"Small neural model · faster to download",quality:"compact"}
+  {id:"nepali-nano",name:"Nepali · Compact",note:"Small neural model · faster to download",quality:"compact"}
  ],
  "hi-IN":[
   {id:"hindi",name:"Hindi · Classic",note:"Larger neural model · best available quality",quality:"classic"},
-  {id:"hi-nano",name:"Hindi · Compact",note:"Small neural model · faster to download",quality:"compact"}
+  {id:"hindi-nano",name:"Hindi · Compact",note:"Small neural model · faster to download",quality:"compact"}
  ],
  "en-US":[
   {id:"amy",name:"Amy · Classic",note:"English neural speaker · naturalness benchmark leader",quality:"classic"},
@@ -69,8 +69,8 @@ async function loadEngine(){
  $("#engineStatus").textContent="Loading neural engine…";
  $("#engineDot").style.background="#f4c77c";
  const importUrls=[
-  "https://esm.sh/sanotts-web@0.4.1?bundle",
-  "https://cdn.jsdelivr.net/npm/sanotts-web@0.4.1/+esm"
+  "https://esm.sh/sanotts-web@0.4.0?bundle",
+  "https://cdn.jsdelivr.net/npm/sanotts-web@0.4.0/+esm"
  ];
  let importError=null;
  for(const url of importUrls){
@@ -114,9 +114,10 @@ async function createAudio(text,save=true){
    setStatus("Generating voice · "+(i+1)+" of "+chunks.length+" parts…");
    $("#progressFill").style.width=Math.round(i/chunks.length*100)+"%";
    const result=await engine.synthesize(chunks[i],{voice:voice.value});
-   const pcm=result?.pcm;
-   const sr=result?.sr||result?.sampleRate||22050;
-   if(!pcm||!pcm.length)throw new Error("No audio returned by this voice model.");
+   const pcm=result?.samples;
+   const sr=Number(result?.sampleRate);
+   if(!pcm||!pcm.length)throw new Error("The speech engine returned no audio samples.");
+   if(!Number.isFinite(sr)||sr<=0)throw new Error("The speech engine returned an invalid audio sample rate.");
    if(sampleRate===null)sampleRate=sr;else if(sampleRate!==sr)throw new Error("The selected voice returned inconsistent audio sample rates.");
    const combinedRate=Number(speed.value)*presets[style.value].rate;
    parts.push(resample(pcm,combinedRate));

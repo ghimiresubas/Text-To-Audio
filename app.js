@@ -1,34 +1,123 @@
 import { SanoTTS } from "https://esm.sh/sanotts-web@0.4.1";
-const $=s=>document.querySelector(s);
-const script=$("#script"),language=$("#language"),voice=$("#voice"),style=$("#style"),speed=$("#speed"),pitch=$("#pitch");
-const status=$("#status"),generate=$("#generate"),stop=$("#stop"),player=$("#player"),download=$("#download");
-let engine=null,pcmUrl=null,working=false,generatedBlob=null,runToken=0;
-const VOICES={
- "ne-NP":[{id:"nepali-nano",name:"Nepali Natural (compact)"},{id:"nepali",name:"Nepali Classic"}],
- "hi-IN":[{id:"hindi-nano",name:"Hindi Natural (compact)"},{id:"hindi",name:"Hindi Classic"}],
- "en-US":[{id:"amy-nano",name:"Amy"},{id:"kristin-nano",name:"Kristin"},{id:"hfc-nano",name:"HFC"},{id:"amy",name:"Amy Classic"},{id:"kristin",name:"Kristin Classic"},{id:"hfc",name:"HFC Classic"}]
+const $ = (s) => document.querySelector(s);
+const script = $("#script"), language = $("#language"), voice = $("#voice"), style = $("#style"), speed = $("#speed");
+const generate = $("#generate"), stop = $("#stop"), status = $("#status"), player = $("#player");
+const voices = {
+ "ne-NP":[
+  {id:"nepali",name:"Nepali · Classic",note:"Larger neural model · best available quality",quality:"classic"},
+  {id:"ne-nano",name:"Nepali · Compact",note:"Small neural model · faster to download",quality:"compact"}
+ ],
+ "hi-IN":[
+  {id:"hindi",name:"Hindi · Classic",note:"Larger neural model · best available quality",quality:"classic"},
+  {id:"hi-nano",name:"Hindi · Compact",note:"Small neural model · faster to download",quality:"compact"}
+ ],
+ "en-US":[
+  {id:"amy",name:"Amy · Classic",note:"English neural speaker · naturalness benchmark leader",quality:"classic"},
+  {id:"kristin",name:"Kristin · Classic",note:"English neural speaker",quality:"classic"},
+  {id:"hfc",name:"HFC · Classic",note:"English neural speaker",quality:"classic"},
+  {id:"amy-nano",name:"Amy · Compact",note:"Small English neural model",quality:"compact"},
+  {id:"kristin-nano",name:"Kristin · Compact",note:"Small English neural model",quality:"compact"},
+  {id:"hfc-nano",name:"HFC · Compact",note:"Small English neural model",quality:"compact"}
+ ]
 };
-const PRESETS={
- documentary:{rate:.91,pitch:.96}, emotional:{rate:.88,pitch:1.02}, news:{rate:1.04,pitch:1},
- story:{rate:.94,pitch:1.04}, cinematic:{rate:.86,pitch:.92}, calm:{rate:.88,pitch:.96},
- professional:{rate:1,pitch:1}, conversational:{rate:1.02,pitch:1.01}, energetic:{rate:1.12,pitch:1.06}
+const presets = {
+ documentary:{rate:.93}, emotional:{rate:.92}, news:{rate:1.05}, story:{rate:.96},
+ cinematic:{rate:.88}, calm:{rate:.91}, professional:{rate:1}, conversational:{rate:1.02}, energetic:{rate:1.12}
 };
-function setStatus(s){status.textContent=s}
-function updateVoices(){const list=VOICES[language.value]||[];voice.innerHTML="";for(const v of list){const o=document.createElement("option");o.value=v.id;o.textContent=v.name;voice.append(o)}$("#voiceHint").textContent=language.value==="en-US"?"Six English speaker variants are available.":"Two model sizes are available for this language; they are not separate male/female speakers."}
-function splitText(text,max=220){const sentences=text.match(/[^.!?।\n]+[.!?।\n]*/g)||[text];const out=[];let cur="";for(const s of sentences){if((cur+s).length<=max){cur+=s;continue}if(cur.trim())out.push(cur.trim());let rest=s;while(rest.length>max){let cut=rest.lastIndexOf(" ",max);if(cut<80)cut=max;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim()}cur=rest}if(cur.trim())out.push(cur.trim());return out}
-function applyStyle(input){const rate=Number(speed.value)*PRESETS[style.value].rate;const p=Number(pitch.value)*PRESETS[style.value].pitch;const factor=Math.max(.65,Math.min(1.5,rate*p));if(factor===1)return input;const n=Math.max(1,Math.floor(input.length/factor));const out=new Float32Array(n);for(let i=0;i<n;i++){const pos=i*factor,lo=Math.floor(pos),hi=Math.min(input.length-1,lo+1),f=pos-lo;out[i]=input[lo]*(1-f)+input[hi]*f}return out}
-function joinPcm(parts){const n=parts.reduce((a,p)=>a+p.length,0);const out=new Float32Array(n);let at=0;for(const p of parts){out.set(p,at);at+=p.length}return out}
-function wavBlob(samples,sampleRate){const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);const write=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i))};write(0,"RIFF");view.setUint32(4,36+samples.length*2,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,samples.length*2,true);let o=44;for(let i=0;i<samples.length;i++,o+=2){const s=Math.max(-1,Math.min(1,samples[i]));view.setInt16(o,s<0?s*32768:s*32767,true)}return new Blob([buffer],{type:"audio/wav"})}
-function fileName(){const t=script.value.trim().slice(0,32).replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").toLowerCase();return (t||"text-to-audio")+".wav"}
-async function init(){try{setStatus("Loading neural speech engine…");engine=await SanoTTS.load();$("#engineStatus").textContent="Neural engine ready";generate.disabled=false;setStatus("Ready. Add text to create speech.")}catch(e){$("#engineStatus").textContent="Engine unavailable";setStatus("Could not load the voice engine. Check your connection and reload.");console.error(e)}}
-language.addEventListener("change",updateVoices);updateVoices();
-script.addEventListener("input",()=>$("#count").textContent=script.value.length.toLocaleString());
-speed.addEventListener("input",()=>$("#speedValue").textContent=Number(speed.value).toFixed(2)+"×");
-pitch.addEventListener("input",()=>$("#pitchValue").textContent=Number(pitch.value).toFixed(2)+"×");
-style.addEventListener("change",()=>{const p=PRESETS[style.value];$("#speedValue").textContent=(Number(speed.value)*p.rate).toFixed(2)+"×";$("#pitchValue").textContent=(Number(pitch.value)*p.pitch).toFixed(2)+"×"});
-$("#sample").addEventListener("click",()=>{script.value=language.value==="ne-NP"?"नमस्कार। यो टेक्स्ट टु अडियोको डकुमेन्ट्री आवाज परीक्षण हो। शब्द, भावना र कथालाई स्पष्ट आवाजमा प्रस्तुत गरौँ।":language.value==="hi-IN"?"नमस्कार। यह टेक्स्ट टू ऑडियो की आवाज़ का नमूना है। अपनी कहानी को एक स्पष्ट और प्रभावशाली आवाज़ दें।":"Welcome to Text to Audio. Turn your script into clear spoken narration for documentaries, news and stories.";$("#count").textContent=script.value.length});
-$("#clear").addEventListener("click",()=>{runToken++;player.pause();script.value="";$("#count").textContent="0";$("#audioResult").hidden=true;generatedBlob=null;download.disabled=true;setStatus("Text cleared.")});
-generate.addEventListener("click",async()=>{const text=script.value.trim();if(!text){setStatus("Please enter your script first.");script.focus();return}if(!engine){setStatus("Voice engine is still loading.");return}working=true;const token=++runToken;generate.disabled=true;stop.disabled=false;download.disabled=true;$("#audioResult").hidden=true;setStatus("Preparing "+voice.options[voice.selectedIndex].text+"…");const parts=[];let sampleRate=24000;try{const chunks=splitText(text);for(let i=0;i<chunks.length;i++){if(token!==runToken)throw new Error("cancelled");setStatus("Generating audio · passage "+(i+1)+" of "+chunks.length+"…");const result=await engine.synthesize(chunks[i],{voice:voice.value});if(!result||!result.pcm||!result.sr)throw new Error("The voice engine returned no audio data.");if(i===0)sampleRate=result.sr;else if(result.sr!==sampleRate)throw new Error("Sample-rate mismatch between passages.");parts.push(applyStyle(result.pcm))}if(token!==runToken)throw new Error("cancelled");const pcm=joinPcm(parts);generatedBlob=wavBlob(pcm,sampleRate);if(parts.length&&generatedBlob.size<1000)throw new Error("Generated audio was unexpectedly short.");if(pcmUrl)URL.revokeObjectURL(pcmUrl);pcmUrl=URL.createObjectURL(generatedBlob);player.src=pcmUrl;$("#audioResult").hidden=false;download.disabled=false;setStatus("Audio ready · "+Math.round(pcm.length/sampleRate)+" seconds · WAV");player.play().catch(()=>{});}catch(e){if(e.message==="cancelled")setStatus("Generation stopped.");else{console.error(e);setStatus("Generation failed: "+(e.message||"Please try a shorter passage or another voice."))}}finally{if(token===runToken){working=false;generate.disabled=false;stop.disabled=true}}});
-stop.addEventListener("click",()=>{runToken++;working=false;player.pause();generate.disabled=false;stop.disabled=true;setStatus("Generation stopped.")});
-download.addEventListener("click",()=>{if(!generatedBlob)return;const a=document.createElement("a");const u=URL.createObjectURL(generatedBlob);a.href=u;a.download=fileName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)});
-$("#year").textContent=new Date().getFullYear();init();
+let engine=null, busy=false, token=0, generatedBlob=null, objectUrl=null;
+const sampleText = {
+ "ne-NP":"नमस्कार। इतिहास, समाज र समयका कथाहरूलाई स्पष्ट र प्रभावशाली आवाजमा सुनौँ।",
+ "hi-IN":"नमस्कार। इतिहास, समाज और समय की कहानियों को एक स्पष्ट और प्रभावशाली आवाज़ में सुनिए।",
+ "en-US":"Welcome to Text to Audio. Turn your words into clear narration for documentaries, news and stories."
+};
+function setStatus(message){status.textContent=message}
+function updateVoices(){
+ const list=voices[language.value]||[];
+ voice.innerHTML="";
+ list.forEach((item)=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.name;voice.append(option)});
+ const selected=list[0];$("#voiceNote").textContent=selected.note;
+ $("#languageFlag").textContent=language.value==="ne-NP"?"🇳🇵":language.value==="hi-IN"?"🇮🇳":"🇺🇸";
+}
+function updateVoiceNote(){const item=(voices[language.value]||[]).find(v=>v.id===voice.value);$("#voiceNote").textContent=item?item.note:"Choose a voice model."}
+function splitText(value,max=150){
+ const sentences=value.match(/[^.!?।॥！？\n]+[.!?।॥！？\n]*/gu)||[value], chunks=[];let current="";
+ for(const sentence of sentences){if((current+sentence).length<=max){current+=sentence;continue}
+  if(current.trim())chunks.push(current.trim());let rest=sentence.trim();
+  while(rest.length>max){let cut=Math.max(rest.lastIndexOf(" ",max),rest.lastIndexOf(",",max),rest.lastIndexOf("।",max));if(cut<60)cut=max;chunks.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim()}
+  current=rest;
+ }
+ if(current.trim())chunks.push(current.trim());return chunks.length?chunks:[value];
+}
+function resample(input,rate){
+ if(Math.abs(rate-1)<.005)return input;
+ const length=Math.max(1,Math.floor(input.length/rate)), output=new Float32Array(length);
+ for(let i=0;i<length;i++){const position=i*rate,lo=Math.floor(position),hi=Math.min(input.length-1,lo+1),mix=position-lo;output[i]=(input[lo]||0)*(1-mix)+(input[hi]||0)*mix}
+ return output;
+}
+function combine(parts){const length=parts.reduce((sum,part)=>sum+part.length,0),output=new Float32Array(length);let offset=0;for(const part of parts){output.set(part,offset);offset+=part.length}return output}
+function toWav(samples,sampleRate){
+ const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);
+ const write=(offset,text)=>{for(let i=0;i<text.length;i++)view.setUint8(offset+i,text.charCodeAt(i))};
+ write(0,"RIFF");view.setUint32(4,36+samples.length*2,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,samples.length*2,true);
+ let offset=44;for(let i=0;i<samples.length;i++,offset+=2){const sample=Math.max(-1,Math.min(1,samples[i]));view.setInt16(offset,sample<0?sample*32768:sample*32767,true)}
+ return new Blob([buffer],{type:"audio/wav"});
+}
+function fileName(){const base=script.value.trim().slice(0,36).replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").toLowerCase();return (base||"text-to-audio")+".wav"}
+async function loadEngine(){
+ try{setStatus("Loading the free neural speech engine…");engine=await SanoTTS.load();$("#engineStatus").textContent="Neural engine ready";$("#engineDot").style.background="#6be3a6";generate.disabled=false;setStatus("Ready. Add your script and generate audio.");}
+ catch(error){console.error(error);$("#engineStatus").textContent="Engine could not load";$("#engineDot").style.background="#ff9b87";setStatus("Could not load the speech engine. Check your internet connection and reload.");}
+}
+async function createAudio(text,save=true){
+ if(!engine){setStatus("The voice engine is still loading.");return}
+ if(busy)return;
+ busy=true;const current=++token;generate.disabled=true;$("#preview").disabled=true;stop.disabled=false;
+ $("#progressTrack").hidden=false;$("#progressFill").style.width="0%";$("#resultCard").hidden=true;
+ const chunks=splitText(text),parts=[];let sampleRate=null;
+ try{
+  for(let i=0;i<chunks.length;i++){
+   if(current!==token)throw new Error("cancelled");
+   setStatus("Generating voice · "+(i+1)+" of "+chunks.length+" parts…");
+   $("#progressFill").style.width=Math.round(i/chunks.length*100)+"%";
+   const result=await engine.synthesize(chunks[i],{voice:voice.value});
+   const pcm=result?.pcm;
+   const sr=result?.sr||result?.sampleRate||22050;
+   if(!pcm||!pcm.length)throw new Error("No audio returned by this voice model.");
+   if(sampleRate===null)sampleRate=sr;else if(sampleRate!==sr)throw new Error("The selected voice returned inconsistent audio sample rates.");
+   const combinedRate=Number(speed.value)*presets[style.value].rate;
+   parts.push(resample(pcm,combinedRate));
+  }
+  if(current!==token)throw new Error("cancelled");
+  const audio=combine(parts);
+  if(save){
+   generatedBlob=toWav(audio,sampleRate);
+   if(objectUrl)URL.revokeObjectURL(objectUrl);
+   objectUrl=URL.createObjectURL(generatedBlob);player.src=objectUrl;
+   $("#duration").textContent=Math.round(audio.length/sampleRate)+" SEC · WAV";
+   $("#resultCard").hidden=false;$("#download").disabled=false;
+   setStatus("Your audio is ready. Listen or download the WAV file.");
+   player.play().catch(()=>{});
+  }else{
+   const previewBlob=toWav(audio,sampleRate);const previewUrl=URL.createObjectURL(previewBlob);player.src=previewUrl;$("#resultCard").hidden=false;$("#duration").textContent="VOICE PREVIEW";setStatus("Voice preview ready.");player.play().catch(()=>{});setTimeout(()=>URL.revokeObjectURL(previewUrl),120000);
+  }
+  $("#progressFill").style.width="100%";
+ }catch(error){
+  if(error.message==="cancelled")setStatus("Generation stopped.");
+  else{console.error(error);setStatus("Generation error: "+(error.message||"Try another voice or shorter text."));}
+ }finally{
+  if(current===token){busy=false;generate.disabled=false;$("#preview").disabled=false;stop.disabled=true;setTimeout(()=>{$("#progressTrack").hidden=true},900);}
+ }
+}
+language.addEventListener("change",()=>{updateVoices();script.placeholder=language.value==="ne-NP"?"यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्…":"Type or paste your script here.";});
+voice.addEventListener("change",updateVoiceNote);
+script.addEventListener("input",()=>{$("#count").textContent=script.value.length.toLocaleString()});
+speed.addEventListener("input",()=>{$("#speedValue").textContent=Number(speed.value).toFixed(2)+"×"});
+style.addEventListener("change",()=>{const effective=Number(speed.value)*presets[style.value].rate;$("#speedValue").textContent=effective.toFixed(2)+"×"});
+$("#sample").addEventListener("click",()=>{script.value=sampleText[language.value];$("#count").textContent=script.value.length.toLocaleString()});
+$("#clear").addEventListener("click",()=>{token++;busy=false;player.pause();script.value="";$("#count").textContent="0";$("#resultCard").hidden=true;generatedBlob=null;$("#download").disabled=true;generate.disabled=!engine;stop.disabled=true;setStatus("Script cleared. Add a new one whenever you're ready.")});
+generate.addEventListener("click",()=>{const text=script.value.trim();if(!text){setStatus("Please add your script first.");script.focus();return}createAudio(text,true)});
+$("#preview").addEventListener("click",()=>createAudio(sampleText[language.value],false));
+stop.addEventListener("click",()=>{token++;busy=false;player.pause();generate.disabled=!engine;$("#preview").disabled=false;stop.disabled=true;setStatus("Generation stopped.");$("#progressTrack").hidden=true});
+$("#download").addEventListener("click",()=>{if(!generatedBlob)return;const url=URL.createObjectURL(generatedBlob),anchor=document.createElement("a");anchor.href=url;anchor.download=fileName();document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)});
+$("#year").textContent=new Date().getFullYear();
+updateVoices();
+loadEngine();

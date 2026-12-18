@@ -226,6 +226,10 @@ async function createAudio(text, save = true) {
     if (save) {
       generatedBlob = audioBlob;
       $("#download").disabled = false;
+      saveAudioToLibrary(audioBlob, text).catch(error => {
+        console.warn("Could not save audio to local library:", error);
+        $("#libraryStatus").textContent = "Audio is ready, but this device could not store a library copy.";
+      });
       setStatus("Your audio is ready. Listen or download the WAV file.");
     } else {
       $("#download").disabled = true;
@@ -487,3 +491,109 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 } else {
   revealItems.forEach(item => item.classList.add("is-visible"));
 }
+
+/* Private on-device audio library powered by IndexedDB. No audio is uploaded here. */
+const AUDIO_DB_NAME = "subas-text-audio-library";
+const AUDIO_STORE = "clips";
+let audioDbPromise;
+function openAudioLibrary() {
+  if (!("indexedDB" in window)) return Promise.reject(new Error("Local audio storage is not supported in this browser."));
+  if (audioDbPromise) return audioDbPromise;
+  audioDbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(AUDIO_DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(AUDIO_STORE)) {
+        const store = db.createObjectStore(AUDIO_STORE, { keyPath: "id" });
+        store.createIndex("createdAt", "createdAt");
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open local audio storage."));
+  });
+  return audioDbPromise;
+}
+function audioTransaction(mode, action) {
+  return openAudioLibrary().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(AUDIO_STORE, mode);
+    const store = tx.objectStore(AUDIO_STORE);
+    let request;
+    try { request = action(store); } catch (error) { reject(error); return; }
+    tx.oncomplete = () => resolve(request?.result);
+    tx.onerror = () => reject(tx.error || request?.error || new Error("Audio library operation failed."));
+    tx.onabort = () => reject(tx.error || new Error("Audio library operation was cancelled."));
+  }));
+}
+async function saveAudioToLibrary(blob, sourceText) {
+  const item = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+    blob,
+    title: sourceText.trim().replace(/\\s+/gu, " ").slice(0, 64) || "Untitled voiceover",
+    excerpt: sourceText.trim().slice(0, 180),
+    language: language.options[language.selectedIndex]?.text || language.value,
+    voice: voice.options[voice.selectedIndex]?.text || voice.value,
+    style: style.options[style.selectedIndex]?.text || style.value,
+    createdAt: Date.now()
+  };
+  await audioTransaction("readwrite", store => store.add(item));
+  $("#libraryStatus").textContent = "New WAV saved privately on this device ✓";
+  await renderAudioLibrary();
+}
+function formatSavedDate(timestamp) {
+  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(timestamp));
+}
+async function renderAudioLibrary() {
+  const list = $("#audioLibraryList");
+  if (!list) return;
+  try {
+    const items = (await audioTransaction("readonly", store => store.getAll())).sort((x, y) => y.createdAt - x.createdAt);
+    $("#libraryCount").textContent = items.length + (items.length === 1 ? " saved" : " saved");
+    list.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "library-empty";
+      const icon = document.createElement("span"); icon.textContent = "♫";
+      const title = document.createElement("b"); title.textContent = "Your audio library is waiting";
+      const note = document.createElement("small"); note.textContent = "Generate an audio track and it will appear here for quick replay and download.";
+      empty.append(icon, title, note); list.append(empty); return;
+    }
+    items.forEach(item => {
+      const card = document.createElement("article"); card.className = "library-item";
+      const top = document.createElement("div"); top.className = "library-item-top";
+      const info = document.createElement("div"); info.className = "library-item-info";
+      const title = document.createElement("h3"); title.textContent = item.title;
+      const meta = document.createElement("p"); meta.textContent = [item.language, item.voice, formatSavedDate(item.createdAt)].join(" · ");
+      info.append(title, meta);
+      const tag = document.createElement("span"); tag.className = "library-tag"; tag.textContent = "WAV";
+      top.append(info, tag);
+      const audio = document.createElement("audio"); audio.controls = true; audio.preload = "none"; audio.src = URL.createObjectURL(item.blob);
+      const actions = document.createElement("div"); actions.className = "library-actions";
+      const download = document.createElement("button"); download.type = "button"; download.className = "utility-btn"; download.textContent = "↓ Download";
+      download.addEventListener("click", () => {
+        const url = URL.createObjectURL(item.blob);
+        const anchor = document.createElement("a"); anchor.href = url; anchor.download = "subas-audio-" + item.id.slice(0, 8) + ".wav"; anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+      });
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "utility-btn danger-btn"; remove.textContent = "Delete";
+      remove.addEventListener("click", async () => {
+        await audioTransaction("readwrite", store => store.delete(item.id));
+        audio.pause(); URL.revokeObjectURL(audio.src);
+        $("#libraryStatus").textContent = "Audio removed from this device.";
+        renderAudioLibrary();
+      });
+      actions.append(download, remove);
+      card.append(top, audio, actions); list.append(card);
+    });
+  } catch (error) {
+    console.warn("Audio library unavailable:", error);
+    $("#libraryStatus").textContent = "Local audio library is unavailable in this browser.";
+    $("#libraryCount").textContent = "Unavailable";
+  }
+}
+$("#clearLibrary")?.addEventListener("click", async () => {
+  if (!confirm("Delete every saved audio file from this device? This cannot be undone.")) return;
+  await audioTransaction("readwrite", store => store.clear());
+  $("#libraryStatus").textContent = "Your on-device audio library has been cleared.";
+  renderAudioLibrary();
+});
+renderAudioLibrary();

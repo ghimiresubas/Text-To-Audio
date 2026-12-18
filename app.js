@@ -276,3 +276,37 @@ $("#engineStatus").textContent = "Gemini TTS · ready to test";
 $("#engineDot").style.background = "#f4c77c";
 generate.disabled = false;
 setStatus("Ready. Your script will be sent securely to Gemini for voice generation.");
+
+/* Installable app (PWA) */
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installApp");
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("App offline support unavailable:", error));
+  });
+}
+if (installButton && !isStandalone) {
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.hidden = false;
+    installButton.textContent = "＋ Install App";
+  });
+  installButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+    } else {
+      setStatus("To install: open Chrome menu ⋮ and choose Install app or Add to Home screen.");
+      installButton.hidden = false;
+      installButton.textContent = "How to install";
+    }
+  });
+  window.addEventListener("appinstalled", () => {
+    installButton.hidden = true;
+    setStatus("SUBAS TEXT AUDIO is installed on this device.");
+  });
+}

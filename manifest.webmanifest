@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "SUBAS TEXT AUDIO",
+  "short_name": "TEXT AUDIO",
+  "description": "Create natural Nepali, English and Hindi voiceovers.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "lang": "ne",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

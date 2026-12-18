@@ -1,89 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="Free browser-based neural text to speech for Nepali, English and Hindi. Generate and download voiceovers.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="Create natural Nepali, English and Hindi AI voiceovers. Write, preview, generate and download audio online.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TEXT AUDIO">
-<title>TEXT TO AUDIO — Neural Voice Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="script-generator.css">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TEXT TO AUDIO">
+<title>TEXT TO AUDIO — Free AI Text to Speech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
-<header class="header">
- <a class="brand" href="#"><span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 16v8m6-13v18m6-23v28m6-20v12m6-17v22m6-13v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a>
- <nav><a href="#studio" class="nav-current">Studio</a><a href="#voices">Voices</a><a href="#about">About</a></nav>
- <div class="header-actions"><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><div class="free-tag"><span></span> GEMINI · NATURAL VOICE</div></div>
+<header class="site-header">
+ <a class="brand" href="#" aria-label="Text to Audio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a>
+ <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Audio Generator</a><a href="#features">Features</a><a href="#languages">Languages</a><a href="#script-generator">AI Script</a></nav>
+ <div class="header-actions"><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><a class="header-cta" href="#tts">Get Audio Now <span>↗</span></a></div>
 </header>
 <main>
 <section class="hero">
- <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL NEURAL VOICE STUDIO</div>
- <h1>Words that<br><em>sound alive.</em></h1>
- <p>Create voiceovers for documentaries, news, stories and more. Write, choose a voice, and generate — all in one simple workspace.</p>
- <div class="hero-points"><span><b>01</b> Three languages</span><span><b>02</b> Neural voices</span><span><b>03</b> Download audio</span></div></div>
- <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><div class="core-glow"></div><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>VOICE<br>ENGINE</span></div><div class="art-chip chip-top">NEURAL AUDIO <b>✦</b></div><div class="art-chip chip-bottom"><span class="pulse-dot"></span> READY TO SPEAK</div><div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✧</div></div>
-</section>
-
-<section class="script-gen-wrap" id="script-generator">
- <div class="script-gen-heading"><div><div class="section-label">AI RESEARCH & WRITING</div><h2>Turn a topic into a complete script.</h2><p>Give it a headline or a question. Get a detailed, natural script with web research and source links.</p></div><div class="script-gen-mark">✦<span>AI<br>WRITER</span></div></div>
- <div class="script-gen-card">
-  <div class="script-gen-form">
-   <div class="script-gen-field full"><label for="scriptTopic">TOPIC / HEADLINE</label><input id="scriptTopic" maxlength="300" placeholder="उदाहरण: नेपालको अर्थतन्त्रमा वैदेशिक रोजगारीको प्रभाव"></div>
-   <div class="script-gen-field full"><label for="scriptContext">WHAT SHOULD THE SCRIPT COVER? <span>OPTIONAL</span></label><textarea id="scriptContext" rows="3" maxlength="2500" placeholder="आफूले चाहेका कोण, घटना, प्रश्न, नाम वा थप निर्देशन लेख्नुहोस्…"></textarea></div>
-   <div class="script-gen-field"><label for="scriptLanguage">SCRIPT LANGUAGE</label><select id="scriptLanguage"><option value="Nepali">नेपाली</option><option value="English">English</option><option value="Hindi">हिन्दी</option></select></div>
-   <div class="script-gen-field"><label for="scriptLength">SCRIPT LENGTH</label><select id="scriptLength"><option value="auto">विषयअनुसार आवश्यक लम्बाइ</option><option value="5">करिब ५ मिनेट</option><option value="10">करिब १० मिनेट</option><option value="15">करिब १५ मिनेट</option><option value="20">करिब २० मिनेट</option><option value="30">करिब ३० मिनेट</option></select></div>
-   <div class="script-gen-field full"><label for="scriptStyle">WRITING STYLE</label><select id="scriptStyle"><option value="natural conversational explainer">ChatGPT सँग कुरा गरेजस्तै प्राकृतिक व्याख्या</option><option value="professional television news report">टेलिभिजन समाचार रिपोर्ट</option><option value="in-depth investigative documentary">गहिरो अनुसन्धानमूलक Documentary</option><option value="balanced analytical feature">विश्लेषणात्मक रिपोर्ट</option><option value="YouTube presenter narration">YouTube Presenter</option><option value="story-led documentary narration">कथात्मक Documentary</option></select></div>
-   <div class="script-gen-submit full"><div><b>◈ Web-researched facts</b><small>Search grounding · citations · fact-checking notes</small></div><button id="generateScript" type="button">✦ Generate full script <span>↗</span></button></div>
-  </div>
-  <div id="scriptGenStatus" class="script-gen-status" role="status" aria-live="polite">तपाईंको विषय लेखेर स्क्रिप्ट तयार गर्नुहोस्।</div>
-  <div id="scriptGenResult" class="script-gen-result" hidden>
-   <div class="script-gen-result-head"><div><span class="result-badge">✓ SCRIPT READY</span><h3 id="scriptGenTitle">Generated script</h3><small id="scriptGenMeta"></small></div><div class="script-gen-result-actions"><button id="copyScript" type="button">Copy script</button><button id="sendToAudio" type="button">Send to Audio →</button></div></div>
-   <article id="scriptGenText" class="script-gen-text"></article>
-   <div id="scriptGenSources" class="script-gen-sources" hidden><b>Research sources</b><ol id="scriptGenSourceList"></ol></div>
-   <p class="script-gen-disclaimer">AI ले तयार गरेको सामग्री प्रकाशन वा प्रसारण गर्नुअघि स्रोत खोलेर तथ्य, नाम, मिति र तथ्याङ्क पुनः जाँच गर्नुहोस्। स्रोत नपुगेको दाबीलाई पुष्टि भएको तथ्य मान्नु हुँदैन।</p>
-  </div>
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> FREE ONLINE AI VOICE GENERATOR</div>
+  <h1>Turn your text into<br><span>natural-sounding speech.</span></h1>
+  <p>Create clear, human-like voiceovers for news, documentaries, stories and everyday projects. Choose a language, select a voice and generate your audio in a few clicks.</p>
+  <div class="hero-actions"><a class="primary-link" href="#tts">Try it now <span>→</span></a><a class="secondary-link" href="#languages">Browse languages</a></div>
+  <div class="hero-proof"><span><b>03</b> Languages</span><i></i><span><b>08</b> AI voices</span><i></i><span><b>09</b> Voice styles</span></div>
+ </div>
+ <div class="hero-visual" aria-hidden="true">
+  <div class="visual-card"><div class="visual-top"><span class="visual-dot"></span><span>VOICE PREVIEW</span><span class="visual-time">00:08</span></div><div class="visual-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="visual-bottom"><span class="play-disc">▶</span><div><b>Natural voice generation</b><small>Made for words worth hearing</small></div><span class="audio-check">✓</span></div></div>
+  <div class="floating-note note-one"><span>✦</span> Natural narration</div><div class="floating-note note-two"><span>↓</span> Ready to download</div>
  </div>
 </section>
 
-<section class="studio-wrap" id="studio">
- <div class="studio-title"><div><div class="section-label">THE WORKSPACE</div><h2>Create your audio</h2></div><div class="engine-pill"><span class="engine-dot" id="engineDot"></span><span id="engineStatus">Starting voice engine…</span></div></div>
- <div class="studio-card">
-  <div class="editor-side">
-   <div class="field-head"><label for="script">YOUR SCRIPT <span>· TEXT INPUT</span></label><span class="counter"><b id="count">0</b> / 20,000</span></div>
-   <textarea id="script" maxlength="20000" placeholder="यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्…&#10;&#10;Type or paste your script here."></textarea>
-   <div class="editor-tools"><button id="sample" class="quiet-btn">✦ Try sample text</button><button id="clear" class="quiet-btn">Clear all ↗</button></div>
-   <div class="editor-tip"><span>ⓘ</span> Tip: Add punctuation and paragraph breaks for more natural pauses.</div>
+<section class="tts-section section-shell" id="tts">
+ <div class="section-heading"><div><span class="eyebrow">TEXT TO SPEECH STUDIO</span><h2>Generate your audio from text</h2><p>Paste your script, personalize the voice and listen to the result.</p></div><span class="free-pill"><span></span> Free to try</span></div>
+ <div class="tts-card">
+  <div class="text-panel">
+   <div class="panel-heading"><label for="script">YOUR TEXT</label><span class="counter"><b id="count">0</b> / 20,000</span></div>
+   <textarea id="script" maxlength="20000" placeholder="Type or paste your text here…&#10;&#10;यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्।"></textarea>
+   <div class="text-tools"><span>ⓘ Add punctuation and paragraph breaks for natural pauses.</span><div><button id="sample" type="button" class="text-tool">Try sample</button><button id="clear" type="button" class="text-tool">Clear text</button></div></div>
   </div>
-  <aside class="control-side">
-   <div class="control-heading"><span class="control-icon">✳</span><div><b>Voice settings</b><small>Make it sound your way</small></div></div>
-   <div class="control-field"><label for="language">LANGUAGE</label><div class="select-box"><span class="select-emoji" id="languageFlag">🇳🇵</span><select id="language"><option value="ne-NP">Nepali · नेपाली</option><option value="en-US">English</option><option value="hi-IN">Hindi · हिन्दी</option></select><span class="chevron">⌄</span></div></div>
-   <div class="control-field"><label for="voice">VOICE MODEL <small>· BEST QUALITY SELECTED</small></label><div class="select-box"><select id="voice"></select><span class="chevron">⌄</span></div><div class="field-note" id="voiceNote">Classic neural voice · larger model</div></div>
-   <div class="control-field"><label for="style">NARRATION STYLE</label><div class="select-box"><select id="style"><option value="documentary">🎙 Documentary · Deep & measured</option><option value="emotional">♡ Emotional · Gentle & expressive</option><option value="news">▣ News · Clear & formal</option><option value="story">✧ Storytelling · Warm & narrative</option><option value="cinematic">◉ Cinematic · Slow & dramatic</option><option value="calm">☁ Calm · Soft & steady</option><option value="professional">✦ Professional · Balanced</option><option value="conversational">◌ Conversational · Natural pace</option><option value="energetic">↗ Energetic · Lively & upbeat</option></select><span class="chevron">⌄</span></div><div class="field-note">Style presets adjust delivery pace, not emotion-trained acting.</div></div>
-   <div class="control-field speed-field"><div class="speed-head"><label for="speed">SPEAKING SPEED</label><b id="speedValue">1.00×</b></div><input id="speed" type="range" min="0.75" max="1.25" step="0.05" value="1"><div class="range-labels"><span>Slower</span><span>Faster</span></div></div>
-  </aside>
+  <div class="settings-panel">
+   <div class="settings-title"><span class="settings-icon">⚙</span><div><b>Audio settings</b><small>Customize your voice</small></div></div>
+   <div class="setting-field"><label for="language">LANGUAGE</label><div class="select-wrap"><span id="languageFlag" class="language-flag">🇳🇵</span><select id="language"><option value="ne-NP">Nepali · नेपाली</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi · हिन्दी</option></select></div></div>
+   <div class="setting-field"><label for="voice">AI VOICE</label><div class="select-wrap"><select id="voice"></select></div><small id="voiceNote" class="field-hint">Choose the voice that suits your story.</small></div>
+   <div class="setting-field"><label for="style">SPEAKING STYLE</label><div class="select-wrap"><select id="style"><option value="documentary">Documentary · Deep & measured</option><option value="emotional">Emotional · Gentle & expressive</option><option value="news">News · Clear & formal</option><option value="story">Storytelling · Warm & narrative</option><option value="cinematic">Cinematic · Slow & dramatic</option><option value="calm">Calm · Soft & steady</option><option value="professional">Professional · Balanced</option><option value="conversational">Conversational · Natural pace</option><option value="energetic">Energetic · Lively & upbeat</option></select></div></div>
+   <div class="setting-field speed-setting"><div class="speed-line"><label for="speed">SPEAKING SPEED</label><b id="speedValue">1.00×</b></div><input id="speed" type="range" min="0.75" max="1.25" step="0.05" value="1"><div class="range-ends"><span>Slower</span><span>Faster</span></div></div>
+  </div>
+  <div class="generate-area">
+   <div class="engine-status"><span class="engine-dot" id="engineDot"></span><span id="engineStatus">Checking voice engine…</span></div>
+   <div class="generate-buttons"><button id="preview" class="preview-btn" type="button">▶ Preview voice</button><button id="stop" class="stop-btn" type="button" disabled>Stop</button><button id="generate" class="generate-btn" type="button" disabled>Generate audio <span>↗</span></button></div>
+   <div class="status-line" id="status" role="status" aria-live="polite">Your script is processed securely by the voice service.</div>
+  </div>
+  <div class="progress-track" id="progressTrack" hidden><div class="progress-fill" id="progressFill"></div></div>
+  <section class="result-card" id="resultCard" hidden>
+   <div class="result-heading"><div><span class="result-kicker">✓ AUDIO GENERATED</span><h3>Your audio is ready</h3></div><span class="result-duration" id="duration">WAV AUDIO</span></div>
+   <audio id="player" controls></audio>
+   <div class="result-download"><span>Listen to your audio or save it to your device.</span><button id="download" type="button" class="download-btn">↓ Download WAV</button></div>
+  </section>
+  <p class="privacy-note"><span>♢</span> Your text is sent to the configured AI voice provider for speech generation. API credentials remain on the server and are not exposed in your browser. Review the provider's current privacy and usage terms before submitting sensitive text.</p>
  </div>
- <div class="generate-row"><div class="generate-info"><span class="secure-icon">⌁</span><span id="status">Secure Gemini voice generation. Your API key stays on the server.</span></div><div class="generate-actions"><button id="preview" class="preview-btn">▶ Preview voice</button><button id="stop" class="stop-btn" disabled>Stop</button><button id="generate" class="generate-btn" disabled><span class="generate-star">✦</span> Generate audio <span class="btn-arrow">↗</span></button></div></div>
- <div class="progress-track" id="progressTrack" hidden><div class="progress-fill" id="progressFill"></div></div>
- <section class="result-card" id="resultCard" hidden><div class="result-top"><div class="result-badge">✓ AUDIO GENERATED</div><div class="result-duration" id="duration">WAV AUDIO</div></div><div class="result-main"><div class="result-art"><div class="result-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="result-copy"><b>Your voiceover is ready.</b><span>Listen below or save the audio file to your device.</span></div><button id="download" class="download-btn">↓ <span>Download WAV</span></button></div><audio id="player" controls></audio></section>
- <div class="privacy-note"><span>◈</span><p><b>Gemini-powered speech generation.</b> Your script is sent to Google Gemini to generate speech. The API key stays on the server and is never exposed in your browser. Check Google's current data and API terms before using sensitive text. WAV download is included.</p></div>
 </section>
-<section class="voices-section" id="voices"><div class="section-label">CHOOSE YOUR DELIVERY</div><h2>One studio. Many ways to speak.</h2><p class="section-intro">Choose a narration preset to shape the pacing and character of your voiceover.</p><div class="style-grid">
- <article class="style-card style-purple"><span class="style-symbol">◉</span><b>Documentary</b><small>Measured · Authoritative</small><div class="mini-wave"></div></article>
- <article class="style-card style-pink"><span class="style-symbol">♡</span><b>Emotional</b><small>Gentle · Reflective</small><div class="mini-wave"></div></article>
- <article class="style-card style-blue"><span class="style-symbol">▣</span><b>News</b><small>Clear · Confident</small><div class="mini-wave"></div></article>
- <article class="style-card style-gold"><span class="style-symbol">✧</span><b>Storytelling</b><small>Warm · Expressive</small><div class="mini-wave"></div></article>
- <article class="style-card style-cyan"><span class="style-symbol">◌</span><b>Conversational</b><small>Natural · Friendly</small><div class="mini-wave"></div></article>
- <article class="style-card style-green"><span class="style-symbol">↗</span><b>Energetic</b><small>Bright · Upbeat</small><div class="mini-wave"></div></article>
- </div></section>
-<section class="about-section" id="about"><div class="about-graphic"><div class="about-circle"><span>TEXT</span><b>→</b><span>VOICE</span></div><div class="about-line"></div><div class="about-caption">LOCAL PROCESSING<br><strong>API KEY SERVER-SIDE</strong></div></div><div class="about-copy"><div class="section-label">BUILT TO BE SIMPLE</div><h2>Your script.<br><em>Your voiceover.</em></h2><p>TEXT TO AUDIO uses Google's Gemini text-to-speech service through a secure server-side endpoint. Availability, quotas and possible charges depend on your Google AI Studio API account.</p><div class="about-facts"><span><b>3</b> supported languages</span><span><b>9</b> narration presets</span><span><b>1</b> secure API connection</span></div></div></section>
+
+<section class="script-section section-shell" id="script-generator">
+ <div class="section-heading"><div><span class="eyebrow">AI RESEARCH & WRITING</span><h2>Need a script first?</h2><p>Enter a topic and create a detailed, researched script, then send it directly to the audio studio.</p></div><span class="ai-mark">✦ AI<br>WRITER</span></div>
+ <div class="script-card">
+  <div class="script-form">
+   <div class="script-field full"><label for="scriptTopic">TOPIC / HEADLINE</label><input id="scriptTopic" maxlength="300" placeholder="उदाहरण: नेपालको अर्थतन्त्रमा वैदेशिक रोजगारीको प्रभाव"></div>
+   <div class="script-field full"><label for="scriptContext">WHAT SHOULD THE SCRIPT COVER? <span>OPTIONAL</span></label><textarea id="scriptContext" rows="3" maxlength="2500" placeholder="आफूले चाहेका कोण, घटना, प्रश्न, नाम वा थप निर्देशन लेख्नुहोस्…"></textarea></div>
+   <div class="script-field"><label for="scriptLanguage">SCRIPT LANGUAGE</label><select id="scriptLanguage"><option value="Nepali">नेपाली</option><option value="English">English</option><option value="Hindi">हिन्दी</option></select></div>
+   <div class="script-field"><label for="scriptLength">SCRIPT LENGTH</label><select id="scriptLength"><option value="auto">विषयअनुसार आवश्यक लम्बाइ</option><option value="5">करिब ५ मिनेट</option><option value="10">करिब १० मिनेट</option><option value="15">करिब १५ मिनेट</option><option value="20">करिब २० मिनेट</option><option value="30">करिब ३० मिनेट</option></select></div>
+   <div class="script-field full"><label for="scriptStyle">WRITING STYLE</label><select id="scriptStyle"><option value="natural conversational explainer">प्राकृतिक व्याख्या</option><option value="professional television news report">टेलिभिजन समाचार रिपोर्ट</option><option value="in-depth investigative documentary">अनुसन्धानमूलक Documentary</option><option value="balanced analytical feature">विश्लेषणात्मक रिपोर्ट</option><option value="YouTube presenter narration">YouTube Presenter</option><option value="story-led documentary narration">कथात्मक Documentary</option></select></div>
+   <div class="script-submit full"><div><b>◈ Web-researched facts</b><small>Search grounding · source links · fact-checking notes</small></div><button id="generateScript" type="button">Generate full script <span>↗</span></button></div>
+  </div>
+  <div id="scriptGenStatus" class="script-gen-status" role="status" aria-live="polite">विषय लेखेर विस्तृत स्क्रिप्ट तयार गर्नुहोस्।</div>
+  <div id="scriptGenResult" class="script-gen-result" hidden><div class="script-result-head"><div><span class="result-kicker">✓ SCRIPT READY</span><h3 id="scriptGenTitle">Generated script</h3><small id="scriptGenMeta"></small></div><div class="script-result-actions"><button id="copyScript" type="button">Copy script</button><button id="sendToAudio" type="button">Send to Audio →</button></div></div><article id="scriptGenText" class="script-gen-text"></article><div id="scriptGenSources" class="script-gen-sources" hidden><b>Research sources</b><ol id="scriptGenSourceList"></ol></div><p class="script-disclaimer">प्रसारण वा प्रकाशन गर्नुअघि स्रोत खोलेर तथ्य, नाम, मिति र तथ्याङ्क पुनः जाँच गर्नुहोस्।</p></div>
+ </div>
+</section>
+
+<section class="features-section" id="features"><div class="section-shell"><div class="center-heading"><span class="eyebrow">MADE FOR EVERY VOICE</span><h2>Create better audio with simple controls</h2><p>Everything you need to turn written words into useful audio.</p></div><div class="feature-grid">
+ <article class="feature-card"><span class="feature-icon purple">〰</span><h3>Natural AI voices</h3><p>Generate clear speech with smooth pacing and voice choices for different kinds of narration.</p></article>
+ <article class="feature-card"><span class="feature-icon blue">◷</span><h3>Adjustable speaking speed</h3><p>Fine-tune delivery from slower narration to a brisk, natural pace.</p></article>
+ <article class="feature-card"><span class="feature-icon green">文</span><h3>Multilingual support</h3><p>Create audio in Nepali, English and Hindi using the available voice models.</p></article>
+ <article class="feature-card"><span class="feature-icon orange">↓</span><h3>Audio download</h3><p>Preview your generated voice and save the completed WAV audio file.</p></article>
+ <article class="feature-card"><span class="feature-icon pink">✦</span><h3>Script writing assistant</h3><p>Research a topic, create a full narration script and send it to the voice studio.</p></article>
+ <article class="feature-card"><span class="feature-icon teal">▣</span><h3>Phone and desktop ready</h3><p>Use the responsive studio in your browser or install it as an app on supported devices.</p></article>
+ </div></div></section>
+
+<section class="languages-section section-shell" id="languages"><div class="language-copy"><span class="eyebrow">SUPPORTED LANGUAGES</span><h2>Your words,<br><span>your language.</span></h2><p>Choose one of the currently available languages in the audio studio. Voice availability may vary by language and provider.</p></div><div class="language-list"><div class="language-item"><span class="flag">🇳🇵</span><div><b>Nepali</b><small>नेपाली · Nepal</small></div><span class="language-ready">Available</span></div><div class="language-item"><span class="flag">🇺🇸</span><div><b>English</b><small>English (US)</small></div><span class="language-ready">Available</span></div><div class="language-item"><span class="flag">🇮🇳</span><div><b>Hindi</b><small>हिन्दी · India</small></div><span class="language-ready">Available</span></div></div></section>
+
+<section class="faq-section section-shell"><div class="center-heading"><span class="eyebrow">QUICK ANSWERS</span><h2>Frequently asked questions</h2></div><div class="faq-grid"><details><summary>What is text-to-speech?</summary><p>Text-to-speech converts written text into spoken audio using an AI voice model.</p></details><details><summary>Which languages are supported?</summary><p>The current audio generator supports Nepali, English and Hindi.</p></details><details><summary>Can I choose a different voice?</summary><p>Yes. Choose from the available voice models and narration styles in the audio settings.</p></details><details><summary>Can I download my generated audio?</summary><p>Yes. After generation, use the download button to save the WAV audio file.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. The website is responsive and can be installed on supported browsers and devices.</p></details><details><summary>Is the AI script generator included?</summary><p>Yes. Enter a topic, generate a researched script and send it to the audio editor.</p></details></div></section>
 </main>
-<footer><a class="brand footer-brand" href="#"><span class="brand-icon"><svg viewBox="0 0 40 40"><path d="M7 16v8m6-13v18m6-23v28m6-20v12m6-17v22m6-13v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a><span>Made for stories worth hearing.</span><span>© <span id="year"></span> TEXT TO AUDIO</span></footer>
-<script type="module" src="app.js"></script><script type="module" src="script-generator.js"></script>
-</body></html>
+<footer class="site-footer"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a><span>Made for words worth hearing.</span><span>© <span id="year"></span> TEXT TO AUDIO</span></footer>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/script-generator.js"></script>
+</body>
+</html>

@@ -57,6 +57,16 @@
    <div class="panel-heading"><label for="script">YOUR TEXT</label><span class="counter"><b id="count">0</b> / 20,000</span></div>
    <textarea id="script" maxlength="20000" placeholder="Type or paste your text here…&#10;&#10;यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्।"></textarea>
    <div class="text-tools"><span>ⓘ Add punctuation and paragraph breaks for natural pauses.</span><div><button id="sample" type="button" class="text-tool">Try sample</button><button id="clear" type="button" class="text-tool">Clear text</button></div></div>
+   <div class="editor-utility" aria-label="Text workspace tools">
+    <div class="editor-tools">
+     <button id="importText" class="utility-btn" type="button">↑ Import .TXT</button>
+     <button id="saveDraft" class="utility-btn" type="button">♡ Save draft</button>
+     <button id="restoreDraft" class="utility-btn" type="button">↶ Restore</button>
+     <button id="exportText" class="utility-btn" type="button">↓ Export text</button>
+     <input id="textFileInput" type="file" accept=".txt,text/plain" hidden>
+    </div>
+    <div class="editor-metrics"><span><b id="wordCount">0</b> words</span><span><b id="charCount">0</b> characters</span><span>~<b id="readTime">0</b> min read</span><span id="draftState" aria-live="polite">Draft stays on this device</span></div>
+   </div>
   </div>
   <div class="settings-panel">
    <div class="settings-title"><span class="settings-icon">⚙</span><div><b>Audio settings</b><small>Customize your voice</small></div></div>

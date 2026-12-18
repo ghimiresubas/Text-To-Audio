@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "SUBAS TEXT AUDIO",
+  "name": "TEXT TO AUDIO",
   "short_name": "TEXT AUDIO",
-  "description": "Create natural Nepali, English and Hindi voiceovers.",
+  "description": "Create natural Nepali, English and Hindi AI voiceovers.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080d18",
-  "theme_color": "#080d18",
-  "lang": "ne",
+  "background_color": "#ffffff",
+  "theme_color": "#f7f8fc",
+  "lang": "en",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]

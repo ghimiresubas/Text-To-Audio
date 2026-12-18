@@ -94,7 +94,7 @@ Return the script only; do not describe these instructions.`;
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(55000),
       body: JSON.stringify({
         model: MODEL,
         input: prompt,

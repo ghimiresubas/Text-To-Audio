@@ -361,3 +361,127 @@ if (installButton && !isStandalone) {
     setStatus("SUBAS TEXT AUDIO is installed on this device.");
   });
 }
+
+/* Local writing workspace: drafts never leave this device. */
+const draftKey = "subas-text-audio-draft-v1";
+const draftState = document.getElementById("draftState");
+const textFileInput = document.getElementById("textFileInput");
+function updateEditorMetrics() {
+  const value = script.value.trim();
+  const words = value ? value.split(/\\s+/u).length : 0;
+  $("#wordCount").textContent = words.toLocaleString();
+  $("#charCount").textContent = script.value.length.toLocaleString();
+  $("#readTime").textContent = words ? Math.max(1, Math.ceil(words / 130)) : 0;
+}
+function saveLocalDraft(showMessage = true) {
+  try {
+    localStorage.setItem(draftKey, JSON.stringify({
+      text: script.value,
+      language: language.value,
+      voice: voice.value,
+      style: style.value,
+      savedAt: new Date().toISOString()
+    }));
+    if (showMessage) draftState.textContent = "Saved on this device ✓";
+    return true;
+  } catch {
+    draftState.textContent = "Could not save draft";
+    return false;
+  }
+}
+function restoreLocalDraft() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(draftKey) || "null");
+    if (!saved || typeof saved.text !== "string") {
+      draftState.textContent = "No saved draft yet";
+      return;
+    }
+    script.value = saved.text;
+    if ([...language.options].some(option => option.value === saved.language)) {
+      language.value = saved.language;
+      updateVoices();
+    }
+    if ([...voice.options].some(option => option.value === saved.voice)) voice.value = saved.voice;
+    if ([...style.options].some(option => option.value === saved.style)) style.value = saved.style;
+    $("#count").textContent = script.value.length.toLocaleString();
+    updateEditorMetrics();
+    draftState.textContent = "Draft restored ✓";
+    setStatus("Your saved draft has been restored.");
+  } catch {
+    draftState.textContent = "Could not restore draft";
+  }
+}
+let draftTimer;
+script.addEventListener("input", () => {
+  updateEditorMetrics();
+  draftState.textContent = "Unsaved changes";
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => saveLocalDraft(false), 900);
+});
+$("#saveDraft").addEventListener("click", () => {
+  if (saveLocalDraft()) setStatus("Draft saved privately on this device.");
+});
+$("#restoreDraft").addEventListener("click", restoreLocalDraft);
+$("#importText").addEventListener("click", () => textFileInput.click());
+textFileInput.addEventListener("change", async () => {
+  const file = textFileInput.files?.[0];
+  if (!file) return;
+  if (file.size > 1024 * 1024) {
+    setStatus("Please choose a text file smaller than 1 MB.");
+    textFileInput.value = "";
+    return;
+  }
+  try {
+    script.value = await file.text();
+    $("#count").textContent = script.value.length.toLocaleString();
+    updateEditorMetrics();
+    draftState.textContent = "Imported · not saved yet";
+    setStatus("Text imported. Review it, then generate your audio.");
+  } catch {
+    setStatus("Could not read this text file.");
+  }
+  textFileInput.value = "";
+});
+$("#exportText").addEventListener("click", () => {
+  if (!script.value.trim()) {
+    setStatus("Write or import some text before exporting.");
+    return;
+  }
+  const blob = new Blob([script.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "subas-audio-script.txt";
+  anchor.click();
+  URL.revokeObjectURL(url);
+  setStatus("Your script has been exported as a TXT file.");
+});
+script.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    generate.click();
+  }
+});
+updateEditorMetrics();
+try {
+  if (localStorage.getItem(draftKey)) draftState.textContent = "Saved draft available";
+} catch {}
+/* Lightweight scroll reveals and a reduced-motion fallback. */
+const revealItems = document.querySelectorAll(".hero-copy,.hero-visual,.section-heading,.center-heading,.tts-card,.script-card,.feature-card,.language-item,.faq-grid details");
+revealItems.forEach((item, index) => {
+  item.classList.add("reveal-on-scroll");
+  item.style.setProperty("--reveal-delay", (index % 4) * 65 + "ms");
+});
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealItems.forEach(item => revealObserver.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add("is-visible"));
+}

@@ -10,14 +10,21 @@ const status = $("#status");
 const player = $("#player");
 
 const voiceNames = [
-  ["Kore", "Kore · Balanced"],
-  ["Puck", "Puck · Bright"],
-  ["Aoede", "Aoede · Expressive"],
-  ["Charon", "Charon · Deep"],
-  ["Fenrir", "Fenrir · Strong"],
-  ["Leda", "Leda · Warm"],
-  ["Orus", "Orus · Clear"],
-  ["Zephyr", "Zephyr · Light"]
+  ["Kore", "Kore · Balanced & clear"],
+  ["Puck", "Puck · Bright & upbeat"],
+  ["Aoede", "Aoede · Expressive & lyrical"],
+  ["Charon", "Charon · Deep & resonant"],
+  ["Fenrir", "Fenrir · Strong & confident"],
+  ["Leda", "Leda · Warm & gentle"],
+  ["Orus", "Orus · Firm & articulate"],
+  ["Zephyr", "Zephyr · Light & airy"],
+  ["Achernar", "Achernar · Smooth & composed"],
+  ["Achird", "Achird · Friendly & natural"],
+  ["Algenib", "Algenib · Rich & textured"],
+  ["Algieba", "Algieba · Measured & steady"],
+  ["Alnilam", "Alnilam · Bright & focused"],
+  ["Autonoe", "Autonoe · Flowing & graceful"],
+  ["Callirrhoe", "Callirrhoe · Easy & conversational"]
 ];
 
 const stylePrompts = {

@@ -13,7 +13,7 @@
 <title>TEXT TO AUDIO — Neural Voice Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="script-generator.css">
 </head>
 <body>
 <div class="bg-grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
@@ -30,6 +30,28 @@
  <div class="hero-points"><span><b>01</b> Three languages</span><span><b>02</b> Neural voices</span><span><b>03</b> Download audio</span></div></div>
  <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><div class="core-glow"></div><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>VOICE<br>ENGINE</span></div><div class="art-chip chip-top">NEURAL AUDIO <b>✦</b></div><div class="art-chip chip-bottom"><span class="pulse-dot"></span> READY TO SPEAK</div><div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✧</div></div>
 </section>
+
+<section class="script-gen-wrap" id="script-generator">
+ <div class="script-gen-heading"><div><div class="section-label">AI RESEARCH & WRITING</div><h2>Turn a topic into a complete script.</h2><p>Give it a headline or a question. Get a detailed, natural script with web research and source links.</p></div><div class="script-gen-mark">✦<span>AI<br>WRITER</span></div></div>
+ <div class="script-gen-card">
+  <div class="script-gen-form">
+   <div class="script-gen-field full"><label for="scriptTopic">TOPIC / HEADLINE</label><input id="scriptTopic" maxlength="300" placeholder="उदाहरण: नेपालको अर्थतन्त्रमा वैदेशिक रोजगारीको प्रभाव"></div>
+   <div class="script-gen-field full"><label for="scriptContext">WHAT SHOULD THE SCRIPT COVER? <span>OPTIONAL</span></label><textarea id="scriptContext" rows="3" maxlength="2500" placeholder="आफूले चाहेका कोण, घटना, प्रश्न, नाम वा थप निर्देशन लेख्नुहोस्…"></textarea></div>
+   <div class="script-gen-field"><label for="scriptLanguage">SCRIPT LANGUAGE</label><select id="scriptLanguage"><option value="Nepali">नेपाली</option><option value="English">English</option><option value="Hindi">हिन्दी</option></select></div>
+   <div class="script-gen-field"><label for="scriptLength">SCRIPT LENGTH</label><select id="scriptLength"><option value="auto">विषयअनुसार आवश्यक लम्बाइ</option><option value="5">करिब ५ मिनेट</option><option value="10">करिब १० मिनेट</option><option value="15">करिब १५ मिनेट</option><option value="20">करिब २० मिनेट</option><option value="30">करिब ३० मिनेट</option></select></div>
+   <div class="script-gen-field full"><label for="scriptStyle">WRITING STYLE</label><select id="scriptStyle"><option value="natural conversational explainer">ChatGPT सँग कुरा गरेजस्तै प्राकृतिक व्याख्या</option><option value="professional television news report">टेलिभिजन समाचार रिपोर्ट</option><option value="in-depth investigative documentary">गहिरो अनुसन्धानमूलक Documentary</option><option value="balanced analytical feature">विश्लेषणात्मक रिपोर्ट</option><option value="YouTube presenter narration">YouTube Presenter</option><option value="story-led documentary narration">कथात्मक Documentary</option></select></div>
+   <div class="script-gen-submit full"><div><b>◈ Web-researched facts</b><small>Search grounding · citations · fact-checking notes</small></div><button id="generateScript" type="button">✦ Generate full script <span>↗</span></button></div>
+  </div>
+  <div id="scriptGenStatus" class="script-gen-status" role="status" aria-live="polite">तपाईंको विषय लेखेर स्क्रिप्ट तयार गर्नुहोस्।</div>
+  <div id="scriptGenResult" class="script-gen-result" hidden>
+   <div class="script-gen-result-head"><div><span class="result-badge">✓ SCRIPT READY</span><h3 id="scriptGenTitle">Generated script</h3><small id="scriptGenMeta"></small></div><div class="script-gen-result-actions"><button id="copyScript" type="button">Copy script</button><button id="sendToAudio" type="button">Send to Audio →</button></div></div>
+   <article id="scriptGenText" class="script-gen-text"></article>
+   <div id="scriptGenSources" class="script-gen-sources" hidden><b>Research sources</b><ol id="scriptGenSourceList"></ol></div>
+   <p class="script-gen-disclaimer">AI ले तयार गरेको सामग्री प्रकाशन वा प्रसारण गर्नुअघि स्रोत खोलेर तथ्य, नाम, मिति र तथ्याङ्क पुनः जाँच गर्नुहोस्। स्रोत नपुगेको दाबीलाई पुष्टि भएको तथ्य मान्नु हुँदैन।</p>
+  </div>
+ </div>
+</section>
+
 <section class="studio-wrap" id="studio">
  <div class="studio-title"><div><div class="section-label">THE WORKSPACE</div><h2>Create your audio</h2></div><div class="engine-pill"><span class="engine-dot" id="engineDot"></span><span id="engineStatus">Starting voice engine…</span></div></div>
  <div class="studio-card">
@@ -63,5 +85,5 @@
 <section class="about-section" id="about"><div class="about-graphic"><div class="about-circle"><span>TEXT</span><b>→</b><span>VOICE</span></div><div class="about-line"></div><div class="about-caption">LOCAL PROCESSING<br><strong>API KEY SERVER-SIDE</strong></div></div><div class="about-copy"><div class="section-label">BUILT TO BE SIMPLE</div><h2>Your script.<br><em>Your voiceover.</em></h2><p>TEXT TO AUDIO uses Google's Gemini text-to-speech service through a secure server-side endpoint. Availability, quotas and possible charges depend on your Google AI Studio API account.</p><div class="about-facts"><span><b>3</b> supported languages</span><span><b>9</b> narration presets</span><span><b>1</b> secure API connection</span></div></div></section>
 </main>
 <footer><a class="brand footer-brand" href="#"><span class="brand-icon"><svg viewBox="0 0 40 40"><path d="M7 16v8m6-13v18m6-23v28m6-20v12m6-17v22m6-13v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a><span>Made for stories worth hearing.</span><span>© <span id="year"></span> TEXT TO AUDIO</span></footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js"></script><script type="module" src="script-generator.js"></script>
 </body></html>

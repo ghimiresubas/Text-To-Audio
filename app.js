@@ -137,6 +137,7 @@ function assembleWav(wavBuffers) {
   }
   const silenceFrames = Math.round(format.sampleRate * 0.12);
   const silence = new Uint8Array(silenceFrames * format.blockAlign);
+  if (format.bits === 8) silence.fill(128);
   const totalLength = decoded.reduce((sum, part) => sum + part.pcm.length, 0) +
     Math.max(0, decoded.length - 1) * silence.length;
   if (totalLength > 0xffffffff - 36) throw new Error("Generated audio is too large to export as WAV.");

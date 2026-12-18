@@ -82,36 +82,86 @@ function splitText(value, max = 1800) {
   return chunks.length ? chunks : [value];
 }
 
+function readWav(buffer) {
+  const view = new DataView(buffer);
+  const bytes = new Uint8Array(buffer);
+  const readTag = (offset) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
+  if (buffer.byteLength < 44 || readTag(0) !== "RIFF" || readTag(8) !== "WAVE") {
+    throw new Error("Audio chunk is not a valid WAV file.");
+  }
+  let offset = 12;
+  let format = null;
+  const dataParts = [];
+  while (offset + 8 <= buffer.byteLength) {
+    const tag = readTag(offset);
+    const size = view.getUint32(offset + 4, true);
+    const begin = offset + 8;
+    const finish = begin + size;
+    if (finish > buffer.byteLength) throw new Error("Audio file is incomplete or damaged.");
+    if (tag === "fmt ") {
+      if (size < 16) throw new Error("Unsupported WAV audio header.");
+      format = {
+        code: view.getUint16(begin, true),
+        channels: view.getUint16(begin + 2, true),
+        sampleRate: view.getUint32(begin + 4, true),
+        byteRate: view.getUint32(begin + 8, true),
+        blockAlign: view.getUint16(begin + 12, true),
+        bits: view.getUint16(begin + 14, true)
+      };
+    } else if (tag === "data") {
+      dataParts.push(bytes.slice(begin, finish));
+    }
+    offset = finish + (size % 2);
+  }
+  if (!format || !dataParts.length) throw new Error("WAV audio data is missing.");
+  if (format.code !== 1 || ![8, 16, 24, 32].includes(format.bits) || !format.channels || !format.sampleRate) {
+    throw new Error("This audio encoding cannot be safely combined.");
+  }
+  return { format, pcm: dataParts.reduce((all, part) => {
+    const merged = new Uint8Array(all.length + part.length);
+    merged.set(all); merged.set(part, all.length);
+    return merged;
+  }, new Uint8Array()) };
+}
+
 function assembleWav(wavBuffers) {
-  const pcmParts = wavBuffers.map((buffer) => new Uint8Array(buffer).subarray(44));
-  const pcmLength = pcmParts.reduce((sum, part) => sum + part.length, 0);
-  const output = new ArrayBuffer(44 + pcmLength);
+  const decoded = wavBuffers.map(readWav);
+  const format = decoded[0].format;
+  for (const part of decoded) {
+    const f = part.format;
+    if (f.code !== format.code || f.channels !== format.channels ||
+        f.sampleRate !== format.sampleRate || f.bits !== format.bits ||
+        f.blockAlign !== format.blockAlign) {
+      throw new Error("Gemini returned audio chunks with different audio formats. Please generate again.");
+    }
+  }
+  const silenceFrames = Math.round(format.sampleRate * 0.12);
+  const silence = new Uint8Array(silenceFrames * format.blockAlign);
+  const totalLength = decoded.reduce((sum, part) => sum + part.pcm.length, 0) +
+    Math.max(0, decoded.length - 1) * silence.length;
+  if (totalLength > 0xffffffff - 36) throw new Error("Generated audio is too large to export as WAV.");
+  const output = new ArrayBuffer(44 + totalLength);
   const view = new DataView(output);
   const bytes = new Uint8Array(output);
   const writeText = (offset, value) => {
     for (let i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
   };
-  writeText(0, "RIFF");
-  view.setUint32(4, 36 + pcmLength, true);
-  writeText(8, "WAVE");
-  writeText(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, 24000, true);
-  view.setUint32(28, 48000, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeText(36, "data");
-  view.setUint32(40, pcmLength, true);
-  let offset = 44;
-  for (const part of pcmParts) {
-    bytes.set(part, offset);
-    offset += part.length;
-  }
+  writeText(0, "RIFF"); view.setUint32(4, 36 + totalLength, true);
+  writeText(8, "WAVE"); writeText(12, "fmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, format.code, true);
+  view.setUint16(22, format.channels, true); view.setUint32(24, format.sampleRate, true);
+  view.setUint32(28, format.sampleRate * format.blockAlign, true);
+  view.setUint16(32, format.blockAlign, true); view.setUint16(34, format.bits, true);
+  writeText(36, "data"); view.setUint32(40, totalLength, true);
+  let cursor = 44;
+  decoded.forEach((part, index) => {
+    bytes.set(part.pcm, cursor); cursor += part.pcm.length;
+    if (index < decoded.length - 1) {
+      bytes.set(silence, cursor); cursor += silence.length;
+    }
+  });
   return new Blob([output], { type: "audio/wav" });
 }
-
 function fileName() {
   const base = script.value.trim().slice(0, 36)
     .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase();

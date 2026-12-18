@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio to Text Converter Online | Speech to Text</title>
+<meta name="description" content="Convert live speech into editable text with this free browser-based speech to text tool. Supports Nepali, English and Hindi in compatible browsers.">
+<meta name="keywords" content="audio to text, audio to text converter, speech to text, speech to text online, voice to text, Nepali speech to text, Hindi speech to text, English speech to text, audio transcription">
+<link rel="canonical" href="https://text-to-audio-ecru.vercel.app/audio-to-text.html"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Audio to Text Converter Online | TEXT TO AUDIO"><meta property="og:description" content="Transcribe live speech from your microphone into editable text."><meta property="og:url" content="https://text-to-audio-ecru.vercel.app/audio-to-text.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Audio to Text Converter Online","url":"https://text-to-audio-ecru.vercel.app/audio-to-text.html","description":"Browser-based live speech-to-text transcription for Nepali, English and Hindi in supported browsers.","isPartOf":{"@type":"WebSite","name":"TEXT TO AUDIO","url":"https://text-to-audio-ecru.vercel.app/"}}</script>
+<style>body{font:16px/1.7 Arial,sans-serif;color:#202b40;margin:0}main{max-width:900px;margin:auto;padding:34px 22px}header,footer{padding:18px 22px;background:#f5f7fc}a{color:#315bd5}h1{font-size:38px;line-height:1.2}h2{margin-top:32px}p,li{color:#566176}.panel{border:1px solid #dfe5ef;border-radius:14px;padding:20px;margin:24px 0;background:#fbfcff}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 6px}select,textarea{width:100%;padding:12px;border:1px solid #d9e0ec;border-radius:8px;font:inherit}textarea{min-height:180px;resize:vertical}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}button{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer;background:#4169e1;color:white}button.secondary{background:#edf1fa;color:#33415a}button:disabled{opacity:.5;cursor:not-allowed}.status{font-size:13px;color:#64728a}.notice{padding:12px;background:#fff7e8;border-radius:8px;font-size:13px;color:#765a24}</style></head>
+<body><header><a href="/">← TEXT TO AUDIO Home</a></header><main>
+<p><strong>FREE BROWSER-BASED SPEECH RECOGNITION</strong></p><h1>Audio to Text Converter — Speech to Text Online</h1>
+<p>Use the microphone transcription tool below to turn live spoken words into editable text. Choose Nepali, English or Hindi, allow microphone access, and start speaking. The result can be copied or saved as a text file.</p>
+<div class="panel"><h2 style="margin-top:0">Live Speech to Text</h2><label for="lang">Recognition language</label><select id="lang"><option value="ne-NP">Nepali · नेपाली</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi · हिन्दी</option></select><div class="buttons"><button id="start">Start microphone</button><button id="stop" class="secondary" disabled>Stop</button><button id="copy" class="secondary">Copy text</button><button id="save" class="secondary">Download TXT</button></div><p class="status" id="status" role="status" aria-live="polite">Ready. Select a language and start the microphone.</p><label for="output">Transcribed text</label><textarea id="output" placeholder="Your recognized speech will appear here. You can also edit the text."></textarea></div>
+<div class="notice"><strong>Important:</strong> This page currently transcribes live microphone speech using the browser's Web Speech recognition feature. It does not upload or transcribe prerecorded MP3/WAV files. Recognition availability and language quality depend on your browser and device; Chrome-based browsers generally offer the best support. Microphone permission is required.</div>
+<h2>What is an audio to text converter?</h2><p>An audio to text converter, also called speech-to-text or automatic speech recognition (ASR), changes spoken language into written words. This page provides browser-based live microphone transcription, rather than uploaded audio-file transcription.</p>
+<h2>How to use speech to text</h2><ol><li>Choose Nepali, English or Hindi.</li><li>Press Start microphone and grant permission when your browser asks.</li><li>Speak clearly into your device microphone.</li><li>Press Stop when finished. Edit, copy or download the recognized text.</li></ol>
+<h2>Nepali, English and Hindi speech recognition</h2><p>The language selector lets you request recognition in Nepali (ne-NP), English (en-US) or Hindi (hi-IN). Actual availability and accuracy depend on the speech recognition service provided by the browser.</p>
+<h2>Frequently asked questions</h2><h3>Can I convert an MP3 or WAV file here?</h3><p>Not yet. The current tool recognizes live microphone speech; prerecorded audio upload is not supported on this page.</p><h3>Does speech to text work in every browser?</h3><p>No. The Web Speech recognition API is not supported consistently across all browsers. Use a compatible browser and allow microphone access.</p><h3>Can I edit the transcript?</h3><p>Yes. The recognized text appears in an editable text area and can be copied or downloaded as a TXT file.</p>
+<p>To convert written words into audio, open our <a href="/text-to-speech.html">Text to Speech Converter</a> or <a href="/nepali-text-to-speech.html">Nepali Text to Speech</a> page.</p>
+</main><footer><a href="/">TEXT TO AUDIO</a> · <a href="/text-to-speech.html">Text to Speech</a> · <a href="/nepali-text-to-speech.html">Nepali Text to Speech</a></footer>
+<script>
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const start=document.getElementById('start'),stop=document.getElementById('stop'),status=document.getElementById('status'),out=document.getElementById('output'),lang=document.getElementById('lang');
+let recognition=null,finalText='';
+if(!SpeechRecognition){status.textContent='Speech recognition is not supported in this browser. Try a compatible Chrome-based browser.';start.disabled=true;}
+else{
+ recognition=new SpeechRecognition();recognition.continuous=true;recognition.interimResults=true;
+ recognition.onstart=()=>{status.textContent='Listening… Speak into your microphone.';start.disabled=true;stop.disabled=false;};
+ recognition.onresult=(event)=>{let interim='';for(let i=event.resultIndex;i<event.results.length;i++){const t=event.results[i][0].transcript;if(event.results[i].isFinal)finalText+=(finalText?' ':'')+t;else interim+=t;}out.value=finalText+(interim?' '+interim:'');};
+ recognition.onerror=(event)=>{status.textContent='Recognition issue: '+event.error+'. Check microphone permission and browser support.';};
+ recognition.onend=()=>{start.disabled=false;stop.disabled=true;if(status.textContent.startsWith('Listening'))status.textContent='Stopped. You can edit or download the transcript.';};
+ lang.addEventListener('change',()=>{recognition.lang=lang.value;});
+ recognition.lang=lang.value;
+ start.addEventListener('click',()=>{finalText=out.value.trim();try{recognition.lang=lang.value;recognition.start();}catch(e){status.textContent='Could not start. Please try again.';}});
+ stop.addEventListener('click',()=>recognition.stop());
+}
+out.addEventListener('input',()=>{finalText=out.value;});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.value);status.textContent='Transcript copied.';}catch(e){status.textContent='Copy failed. Select the text and copy it manually.';}});
+document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a'),blob=new Blob([out.value],{type:'text/plain;charset=utf-8'});a.href=URL.createObjectURL(blob);a.download='speech-transcript.txt';a.click();URL.revokeObjectURL(a.href);});
+</script></body></html>

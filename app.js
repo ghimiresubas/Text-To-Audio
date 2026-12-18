@@ -270,6 +270,7 @@ style.addEventListener("change", () => {
 $("#sample").addEventListener("click", () => {
   script.value = sampleText[language.value];
   $("#count").textContent = script.value.length.toLocaleString();
+  script.dispatchEvent(new Event("input", { bubbles: true }));
 });
 $("#clear").addEventListener("click", () => {
   requestToken++;
@@ -278,6 +279,7 @@ $("#clear").addEventListener("click", () => {
   player.pause();
   script.value = "";
   $("#count").textContent = "0";
+  script.dispatchEvent(new Event("input", { bubbles: true }));
   $("#resultCard").hidden = true;
   generatedBlob = null;
   $("#download").disabled = true;
@@ -368,7 +370,7 @@ const draftState = document.getElementById("draftState");
 const textFileInput = document.getElementById("textFileInput");
 function updateEditorMetrics() {
   const value = script.value.trim();
-  const words = value ? value.split(/\\s+/u).length : 0;
+  const words = value ? value.split(/\s+/u).length : 0;
   $("#wordCount").textContent = words.toLocaleString();
   $("#charCount").textContent = script.value.length.toLocaleString();
   $("#readTime").textContent = words ? Math.max(1, Math.ceil(words / 130)) : 0;

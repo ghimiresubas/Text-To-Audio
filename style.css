@@ -80,3 +80,20 @@ button,a,select{ -webkit-tap-highlight-color:transparent}
 .utility-btn:active{transform:scale(.97)}
 @media(max-width:650px){.editor-utility{padding:0 16px 17px}.editor-tools{gap:6px}.utility-btn{padding:9px 10px;font-size:10px}.editor-metrics{gap:8px 12px}#draftState{margin-left:0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-on-scroll{opacity:1;transform:none}}
+
+/* Personal audio library */
+.audio-library{padding-top:64px;padding-bottom:70px}
+.library-count{align-self:center;border:1px solid #dfe5f4;background:#f6f8ff;color:#5364c9;padding:9px 13px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;color:#7c879b;font-size:11px}
+.audio-library-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.library-empty{grid-column:1/-1;min-height:180px;border:1px dashed #dce3f2;border-radius:18px;background:linear-gradient(135deg,#fbfcff,#f6f7ff);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;gap:9px;color:#77839b}
+.library-empty>span{width:42px;height:42px;border-radius:14px;background:#ecefff;color:#5669db;display:grid;place-items:center;font-size:23px}
+.library-empty b{color:#293550;font-size:14px}.library-empty small{max-width:340px;line-height:1.6;font-size:11px}
+.library-item{min-width:0;border:1px solid #e6eaf3;border-radius:16px;background:#fff;padding:17px;box-shadow:0 8px 26px #24345b08;display:flex;flex-direction:column;gap:13px}
+.library-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.library-item-info{min-width:0}.library-item h3{margin:0;color:#26324a;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.library-item p{margin:5px 0 0;color:#8791a4;font-size:10px;line-height:1.5}
+.library-tag{background:#edf1ff;color:#5668d4;border-radius:6px;padding:5px 7px;font-size:9px;font-weight:800}
+.library-item audio{width:100%;height:38px}
+.library-actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger-btn{color:#a34b5a}
+@media(max-width:650px){.audio-library{padding-top:45px;padding-bottom:50px}.audio-library-list{grid-template-columns:1fr}.library-toolbar{align-items:flex-start}.library-count{font-size:10px;padding:8px 10px}}

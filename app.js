@@ -127,7 +127,7 @@ async function requestAudio(text, controller) {
       text,
       language: language.value,
       voice: voice.value,
-      style: stylePrompts[style.value] || stylePrompts.professional
+      style: (stylePrompts[style.value] || stylePrompts.professional) + (Number(speed.value) < 0.95 ? ", speaking slowly" : Number(speed.value) > 1.05 ? ", speaking briskly" : ", at a natural pace")
     })
   });
   if (!response.ok) {

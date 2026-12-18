@@ -32,7 +32,7 @@
 <body>
 <header class="site-header">
  <a class="brand" href="#" aria-label="Text to Audio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a>
- <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Text to Audio</a><a href="/audio-to-text.html">Audio to Text</a><a href="#features">Features</a><a href="#languages">Languages</a><a href="#script-generator">AI Script</a></nav>
+ <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Text to Audio</a><a href="/audio-to-text.html">Audio to Text</a><a href="#audio-library">My Library</a><a href="#tools">Tools</a><a href="#script-generator">AI Script</a></nav>
  <div class="header-actions"><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><a class="header-cta" href="#tts">Get Audio Now <span>↗</span></a></div>
 </header>
 <main>
@@ -85,6 +85,11 @@
    <div class="result-heading"><div><span class="result-kicker">✓ AUDIO GENERATED</span><h3>Your audio is ready</h3></div><span class="result-duration" id="duration">WAV AUDIO</span></div>
    <audio id="player" controls></audio>
    <div class="result-download"><span>Listen to your audio or save it to your device.</span><button id="download" type="button" class="download-btn">↓ Download WAV</button></div>
+  </section>
+  <section class="audio-library section-shell" id="audio-library">
+   <div class="section-heading"><div><span class="eyebrow">YOUR PERSONAL AUDIO SPACE</span><h2>My Audio Library</h2><p>Your recent generated voiceovers, saved privately on this device.</p></div><span class="library-count" id="libraryCount">0 saved</span></div>
+   <div class="library-toolbar"><span id="libraryStatus" role="status" aria-live="polite">Your generated WAV files can be saved here automatically.</span><button id="clearLibrary" class="utility-btn" type="button">Clear library</button></div>
+   <div id="audioLibraryList" class="audio-library-list"><div class="library-empty"><span>♫</span><b>Your audio library is waiting</b><small>Generate an audio track and it will appear here for quick replay and download.</small></div></div>
   </section>
   <p class="privacy-note"><span>♢</span> Your text is sent to the configured AI voice provider for speech generation. API credentials remain on the server and are not exposed in your browser. Review the provider's current privacy and usage terms before submitting sensitive text.</p>
  </div>

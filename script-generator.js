@@ -104,7 +104,7 @@ $("sendToAudio").addEventListener("click", () => {
   }
   audioInput.value = currentScript;
   audioInput.dispatchEvent(new Event("input", { bubbles: true }));
-  document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("tts")?.scrollIntoView({ behavior: "smooth", block: "start" });
   audioInput.focus({ preventScroll: true });
 });
 topic.addEventListener("keydown", (event) => {

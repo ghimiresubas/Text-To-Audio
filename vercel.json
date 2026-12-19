@@ -1,1 +1,7 @@
-{}
+{
+  "functions": {
+    "api/script.js": {
+      "maxDuration": 60
+    }
+  }
+}

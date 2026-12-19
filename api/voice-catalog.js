@@ -27,6 +27,12 @@ module.exports = function handler(req, res) {
 
   const geminiConfigured = Boolean(process.env.GEMINIAPIKEY || process.env.GEMINI_API_KEY);
   const composioConfigured = Boolean(process.env.COMPOSIO_API_KEY);
+  const googleCloudConfigured = Boolean(process.env.GOOGLE_CLOUD_TTS_API_KEY);
+  const azureConfigured = Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION);
+  const pollyConfigured = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
+  const elevenLabsConfigured = Boolean(process.env.ELEVENLABS_API_KEY);
+  const cartesiaConfigured = Boolean(process.env.CARTESIA_API_KEY);
+  const deepgramConfigured = Boolean(process.env.DEEPGRAM_API_KEY);
 
   return res.status(200).json({
     version: 1,
@@ -42,6 +48,12 @@ module.exports = function handler(req, res) {
         role: "primary",
         voices: GEMINI_VOICES.map(([id, label]) => ({ id, label }))
       },
+      googleCloud: { configured: googleCloudConfigured, role: "optional", label: "Google Cloud TTS" },
+      azure: { configured: azureConfigured, role: "optional", label: "Microsoft Azure TTS" },
+      polly: { configured: pollyConfigured, role: "optional", label: "Amazon Polly" },
+      elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs" },
+      cartesia: { configured: cartesiaConfigured, role: "optional", label: "Cartesia" },
+      deepgram: { configured: deepgramConfigured, role: "optional", label: "Deepgram Aura" },
       composio: {
         configured: composioConfigured,
         role: "automation-only",
@@ -49,8 +61,9 @@ module.exports = function handler(req, res) {
       }
     },
     notes: [
-      "Only Nepali, Hindi and English are currently enabled by the TTS endpoint.",
-      "All 15 listed Gemini voice IDs are accepted by the current TTS endpoint.",
+      "Gemini remains the default provider and its existing 15 voice IDs are unchanged.",
+      "Optional providers require their own credentials in Vercel Environment Variables.",
+      "Amazon Polly and Deepgram Aura do not currently support Nepali in this integration.",
       "Provider credentials are never returned by this endpoint."
     ]
   });

@@ -2,6 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const script = $("#script");
 const language = $("#language");
 const voice = $("#voice");
+const provider = $("#provider");
 const style = $("#style");
 const speed = $("#speed");
 const generate = $("#generate");
@@ -54,35 +55,39 @@ const sampleText = {
 function setStatus(message) { status.textContent = message; }
 
 let engineConfigured = false;
+let providerCatalog = null;
 async function checkVoiceEngine() {
   const dot = $("#engineDot");
   const label = $("#engineStatus");
   generate.disabled = true;
   $("#preview").disabled = true;
-  label.textContent = "Checking Gemini TTS configuration…";
+  label.textContent = "Checking TTS provider configuration…";
   dot.style.background = "#f4c77c";
   try {
     const response = await fetch("/api/voice-catalog", { cache: "no-store" });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Voice status unavailable.");
-    engineConfigured = Boolean(data.providers?.gemini?.configured);
+    providerCatalog = data;
+    const selectedProvider = provider?.value || "gemini";
+    const selected = data.providers?.[selectedProvider];
+    engineConfigured = Boolean(selected?.configured);
+    const providerLabel = selected?.label || (selectedProvider === "gemini" ? "Gemini TTS" : selectedProvider);
     if (engineConfigured) {
-      label.textContent = "Gemini TTS · configured";
+      label.textContent = providerLabel + " · configured";
       dot.style.background = "#36b879";
-      setStatus("Gemini voice engine is configured. Add your script to generate audio.");
-      generate.disabled = !engineConfigured;
-      $("#preview").disabled = !engineConfigured;
+      setStatus(providerLabel + " is configured. Add your script to generate audio.");
+      generate.disabled = false;
+      $("#preview").disabled = false;
     } else {
-      label.textContent = "Gemini API key · not configured";
+      label.textContent = providerLabel + " · API credentials not configured";
       dot.style.background = "#e0a13a";
-      setStatus("Gemini API key Vercel Production Environment मा थपेपछि TTS र Script Generator चल्नेछन्।");
+      setStatus(providerLabel + " चलाउन Vercel Environment Variables मा यसको API credentials थप्नुहोस्।");
     }
   } catch (_) {
-    // Do not claim the engine is ready when its configuration cannot be verified.
     engineConfigured = false;
-    label.textContent = "Gemini TTS · status unavailable";
+    label.textContent = "TTS provider · status unavailable";
     dot.style.background = "#f4c77c";
-    setStatus("Gemini सेवा स्थिति जाँच हुन सकेन। पेज पुनः लोड गरेर फेरि प्रयास गर्नुहोस्।");
+    setStatus("TTS सेवा स्थिति जाँच हुन सकेन। पेज पुनः लोड गरेर फेरि प्रयास गर्नुहोस्।");
     generate.disabled = true;
     $("#preview").disabled = true;
   }
@@ -90,12 +95,22 @@ async function checkVoiceEngine() {
 
 function updateVoices() {
   voice.innerHTML = "";
-  voiceNames.forEach(([id, name]) => {
+  const selectedProvider = provider?.value || "gemini";
+  const choices = selectedProvider === "gemini"
+    ? voiceNames
+    : [["__default__", "Provider default voice"]];
+  choices.forEach(([id, name]) => {
     const option = document.createElement("option");
     option.value = id;
     option.textContent = name;
     voice.append(option);
   });
+  const note = $("#voiceNote");
+  if (note) {
+    note.textContent = selectedProvider === "gemini"
+      ? "Choose from your existing 15 Gemini voices."
+      : "This provider uses its configured default voice. You can set a custom voice ID in Vercel Environment Variables.";
+  }
   $("#languageFlag").textContent =
     language.value === "ne-NP" ? "🇳🇵" :
     language.value === "hi-IN" ? "🇮🇳" : "🇺🇸";
@@ -212,14 +227,18 @@ function fileName() {
 }
 
 async function requestAudio(text, controller) {
-  const response = await fetch("/api/tts", {
+  const selectedProvider = provider?.value || "gemini";
+  const endpoint = selectedProvider === "gemini" ? "/api/tts" : "/api/tts-provider";
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     signal: controller.signal,
     body: JSON.stringify({
+      provider: selectedProvider,
       text,
       language: language.value,
       voice: voice.value,
+      speed: Number(speed.value),
       style: (stylePrompts[style.value] || stylePrompts.professional) + (Number(speed.value) < 0.95 ? ", speaking slowly" : Number(speed.value) > 1.05 ? ", speaking briskly" : ", at a natural pace")
     })
   });
@@ -235,7 +254,8 @@ async function requestAudio(text, controller) {
 async function createAudio(text, save = true) {
   if (busy) return;
   if (!engineConfigured) {
-    setStatus("Gemini API key Vercel मा configure भएपछि मात्र audio generate गर्न सकिन्छ।");
+    const providerName = provider?.selectedOptions?.[0]?.textContent || "Selected TTS provider";
+    setStatus(providerName + " चलाउन पहिले Vercel Environment Variables मा आवश्यक API credentials थप्नुहोस्।");
     return;
   }
   busy = true;
@@ -304,9 +324,14 @@ async function createAudio(text, save = true) {
 
 language.addEventListener("change", () => {
   updateVoices();
+  checkVoiceEngine();
   script.placeholder = language.value === "ne-NP"
     ? "यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्…"
     : "Type or paste your script here.";
+});
+provider?.addEventListener("change", () => {
+  updateVoices();
+  checkVoiceEngine();
 });
 script.addEventListener("input", () => {
   $("#count").textContent = script.value.length.toLocaleString();

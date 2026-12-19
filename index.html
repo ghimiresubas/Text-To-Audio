@@ -33,15 +33,15 @@
 <header class="site-header">
  <a class="brand" href="#" aria-label="Text to Audio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a>
  <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Text to Audio</a><a href="/audio-to-text.html">Audio to Text</a><a href="#audio-library">My Library</a><a href="#tools">Tools</a></nav>
- <div class="header-actions"><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><a class="header-cta" href="#tts">Get Audio Now <span>↗</span></a></div>
+ <div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch night and dawn theme"><span class="theme-symbol">☼</span><span id="themeLabel">Night</span></button><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><a class="header-cta" href="#tts">Open Studio <span>↗</span></a></div>
 </header>
 <main>
-<section class="hero">
+<div class="himalayan-bunting" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 8 Q500 155 1000 8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><g class="prayer-flag"><path d="M0 0H42V50L21 42L0 50Z" fill="#3d7be8"/></g><g class="prayer-flag" transform="translate(185 31) rotate(9)"><path d="M0 0H42V50L21 42L0 50Z" fill="#f4f1e8"/></g><g class="prayer-flag" transform="translate(390 43) rotate(5)"><path d="M0 0H42V50L21 42L0 50Z" fill="#e5483d"/></g><g class="prayer-flag" transform="translate(595 43) rotate(-5)"><path d="M0 0H42V50L21 42L0 50Z" fill="#2fa66a"/></g><g class="prayer-flag" transform="translate(800 31) rotate(-9)"><path d="M0 0H42V50L21 42L0 50Z" fill="#f4c430"/></g><g class="prayer-flag" transform="translate(958 0)"><path d="M0 0H42V50L21 42L0 50Z" fill="#3d7be8"/></g></svg></div><section class="hero">
  <div class="hero-copy">
   <div class="eyebrow"><span class="eyebrow-dot"></span> FREE ONLINE AI VOICE GENERATOR</div>
-  <h1>Turn your text into<br><span>natural-sounding speech.</span></h1>
-  <p>Create clear, human-like voiceovers for news, documentaries, stories and everyday projects. Choose a language, select a voice and generate your audio in a few clicks.</p>
-  <div class="hero-actions"><a class="primary-link" href="#tts">Try it now <span>→</span></a><a class="secondary-link" href="#languages">Browse languages</a></div>
+  <h1>शब्द <span>→ स्वर</span></h1>
+  <p>आफ्नो नेपाली, हिन्दी वा English टेक्स्टलाई प्राकृतिक AI आवाजमा बदल्नुहोस्। Voice छान्नुहोस्, सेटिङ मिलाउनुहोस् र अडियो तयार गर्नुहोस्।</p>
+  <div class="hero-actions"><a class="primary-link" href="#tts">स्टुडियो खोल्नुहोस् <span>→</span></a><a class="secondary-link" href="#languages">भाषा हेर्नुहोस्</a></div>
   <div class="hero-proof"><span><b>03</b> Languages</span><i></i><span><b>15</b> AI voices</span><i></i><span><b>09</b> Voice styles</span></div>
  </div>
  <div class="hero-visual" aria-hidden="true">
@@ -118,5 +118,9 @@
 <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a><span>Made for words worth hearing. <a href="/text-to-speech.html">Text to Speech</a> · <a href="/nepali-text-to-speech.html">Nepali TTS</a> · <a href="/audio-to-text.html">Audio to Text</a></span><span>© <span id="year"></span> TEXT TO AUDIO</span></footer>
 <script type="module" src="/app.js"></script>
 
+
+<script>
+(()=>{const root=document.documentElement,btn=document.getElementById("themeToggle"),label=document.getElementById("themeLabel"),symbol=document.querySelector(".theme-symbol");if(!btn)return;let saved="";try{saved=localStorage.getItem("subas-tts-theme")||""}catch{}if(saved==="light"||saved==="dark")root.dataset.theme=saved;function paint(){const light=root.dataset.theme==="light";label.textContent=light?"Dawn":"Night";symbol.textContent=light?"☾":"☼";}paint();btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("subas-tts-theme",root.dataset.theme)}catch{}paint()});})();
+</script>
 </body>
 </html>

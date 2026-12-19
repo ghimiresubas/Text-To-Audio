@@ -421,3 +421,63 @@ body::after{
 :root[data-theme="light"] .feature-card p,:root[data-theme="light"] .language-item small,:root[data-theme="light"] .faq-grid details p{color:#52617d}
 :root[data-theme="light"] .site-footer{background:rgba(239,246,252,.72);color:#52617d}
 :root[data-theme="light"] .site-footer .brand{color:#172b4b}
+
+
+/* Himalayan Night Studio — layout adaptation (visual structure only).
+   Gemini TTS, voice catalogue, library, transcription and API wiring stay intact. */
+.hero{
+  max-width:1000px;grid-template-columns:1fr;gap:28px;text-align:center;
+  padding:44px 30px 48px;justify-items:center;
+}
+.hero-copy{max-width:780px}
+.hero-copy>p{margin-left:auto;margin-right:auto}
+.hero-actions,.hero-proof{justify-content:center}
+.hero-visual{
+  width:min(100%,520px);min-height:230px;margin:0 auto;
+  background:radial-gradient(ellipse at 50% 50%,rgba(246,185,59,.13),rgba(42,73,126,.16) 42%,transparent 72%);
+}
+.visual-card{
+  width:min(100%,430px);border-radius:28px;
+  background:rgba(12,22,46,.66);border-color:rgba(160,190,255,.24);
+  box-shadow:0 0 0 8px rgba(246,185,59,.035),0 22px 60px rgba(0,0,0,.38);
+}
+.visual-wave{height:90px}
+.visual-wave i{border-radius:999px;box-shadow:0 0 12px rgba(246,185,59,.18)}
+.floating-note{border-radius:999px;backdrop-filter:blur(16px)}
+.tts-section{max-width:1120px}
+.tts-card{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);
+  border-radius:26px;overflow:hidden;
+}
+.text-panel{padding:26px;min-width:0}
+.settings-panel{padding:26px;min-width:0}
+.generate-area,.progress-track,.result-card,.audio-library{grid-column:1/-1}
+.generate-area{padding:22px 26px}
+.result-card{margin:0 26px 24px}
+.audio-library{padding:24px 26px 28px;border-top:1px solid var(--line)}
+.features-section,.languages-section,.faq-section{max-width:1120px;margin-left:auto;margin-right:auto}
+.feature-card,.language-item,.faq-grid details{border-radius:20px}
+.site-header{max-width:1120px;border-radius:0 0 18px 18px}
+.himalayan-bunting{max-width:1120px;margin:0 auto;height:74px;overflow:hidden}
+.himalayan-bunting svg{height:100%}
+.hero h1{font-family:"Yatra One","Noto Sans Devanagari",serif;letter-spacing:0;font-size:clamp(48px,8vw,82px)}
+.hero h1 span{color:#f6c65c}
+.section-heading h2,.center-heading h2,.language-copy h2{letter-spacing:-.6px}
+.tts-card,.visual-card,.feature-card,.language-item,.faq-grid details{
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)
+}
+:root[data-theme="light"] .visual-card{background:rgba(255,255,255,.68)}
+:root[data-theme="light"] .floating-note{background:rgba(255,255,255,.82);color:#172b4b}
+:root[data-theme="light"] .tts-card{background:rgba(255,255,255,.76)}
+@media(max-width:760px){
+  .hero{padding:34px 18px 38px;gap:18px}
+  .hero-visual{min-height:190px}
+  .visual-card{padding:18px}
+  .tts-card{grid-template-columns:minmax(0,1fr)}
+  .text-panel,.settings-panel{padding:20px}
+  .settings-panel{border-left:0;border-top:1px solid var(--line)}
+  .generate-area{padding:18px 20px}
+  .audio-library{padding:20px}
+  .result-card{margin:0 20px 20px}
+  .himalayan-bunting{height:54px}
+}

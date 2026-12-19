@@ -34,9 +34,9 @@ module.exports = async function handler(req, res) {
   if (!["ne-NP", "en-US", "hi-IN"].includes(language)) {
     return res.status(400).json({ error: "Supported languages: Nepali, English and Hindi." });
   }
-  const safeVoices = ["Kore", "Puck", "Aoede", "Charon", "Fenrir", "Leda", "Orus", "Zephyr"];
+  const safeVoices = ["Kore", "Puck", "Aoede", "Charon", "Fenrir", "Leda", "Orus", "Zephyr", "Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Autonoe", "Callirrhoe"];
   if (!safeVoices.includes(voice)) {
-    return res.status(400).json({ error: "Unsupported voice selection." });
+    return res.status(400).json({ error: "Unsupported voice selection. Choose one of the 15 available Gemini voices." });
   }
 
   // Basic per-IP throttle to help protect the owner's API quota.

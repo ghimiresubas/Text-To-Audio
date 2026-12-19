@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>SUBAS TEXT AUDIO — Admin</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#080d18;color:#edf2ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#172746 0,#080d18 60%)}
+    main{width:min(100%,460px);padding:30px;border:1px solid #263653;border-radius:20px;background:#101a2b;box-shadow:0 24px 80px #0008}
+    h1{font-size:23px;margin:0 0 8px}p{color:#aab8d0;line-height:1.6}
+    label{display:block;margin:22px 0 8px;color:#c9d5e9;font-size:14px}
+    input{width:100%;padding:14px;border-radius:10px;border:1px solid #354765;background:#091222;color:#fff;font-size:16px}
+    button{width:100%;padding:13px 16px;margin-top:14px;border:0;border-radius:10px;background:#3978f6;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+    button.secondary{background:#27364f}button:disabled{opacity:.55;cursor:wait}
+    #status{min-height:26px;margin-top:16px;font-size:14px;color:#c4d4f4;overflow-wrap:anywhere}
+    .hidden{display:none}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#1b3154;color:#9fc1ff;font-size:12px;margin-bottom:18px}
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">PRIVATE ADMIN</span>
+  <h1>SUBAS TEXT AUDIO</h1>
+  <p>GitHub लाई Composio मार्फत सुरक्षित रूपमा जोड्ने Admin पेज। यो पेजले पुरानो TTS वा Script Generator परिवर्तन गर्दैन।</p>
+  <section id="login">
+    <label for="password">Admin Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Admin password">
+    <button id="loginBtn">Login</button>
+  </section>
+  <section id="panel" class="hidden">
+    <p>Admin session सक्रिय छ। तलको बटनबाट GitHub Connect प्रक्रिया सुरु गर्नुहोस्।</p>
+    <button id="connectBtn">Connect GitHub with Composio</button>
+    <button id="logoutBtn" class="secondary">Logout</button>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script>
+(() => {
+  const login = document.getElementById("login");
+  const panel = document.getElementById("panel");
+  const status = document.getElementById("status");
+  const password = document.getElementById("password");
+  const loginBtn = document.getElementById("loginBtn");
+  const connectBtn = document.getElementById("connectBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  async function refresh() {
+    try {
+      const r = await fetch("/api/admin-auth", { credentials: "same-origin", cache: "no-store" });
+      const data = await r.json();
+      login.classList.toggle("hidden", !!data.authenticated);
+      panel.classList.toggle("hidden", !data.authenticated);
+      if (!r.ok) status.textContent = data.error || "Admin setup आवश्यक छ।";
+      return !!data.authenticated;
+    } catch (_) {
+      status.textContent = "Server सँग सम्पर्क हुन सकेन।";
+      return false;
+    }
+  }
+
+  loginBtn.addEventListener("click", async () => {
+    loginBtn.disabled = true;
+    status.textContent = "Login जाँच हुँदैछ…";
+    try {
+      const r = await fetch("/api/admin-auth", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", password: password.value })
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || "Login असफल भयो।");
+      password.value = "";
+      status.textContent = "Login सफल भयो।";
+      await refresh();
+    } catch (e) { status.textContent = e.message; }
+    finally { loginBtn.disabled = false; }
+  });
+
+  password.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") loginBtn.click();
+  });
+
+  connectBtn.addEventListener("click", async () => {
+    connectBtn.disabled = true;
+    status.textContent = "Composio Connect Link तयार हुँदैछ…";
+    try {
+      const r = await fetch("/api/composio-github", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || "Connect Link बनाउन सकिएन।");
+      status.textContent = "GitHub Connect पेज खोलिँदैछ…";
+      window.location.assign(data.redirectUrl);
+    } catch (e) {
+      status.textContent = e.message;
+      connectBtn.disabled = false;
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    await fetch("/api/admin-auth", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "logout" })
+    });
+    status.textContent = "Logout भयो।";
+    await refresh();
+  });
+
+  if (new URLSearchParams(location.search).get("github") === "connected") {
+    status.textContent = "Composio बाट फर्किनुभयो। GitHub connection status verify गर्न बाँकी छ।";
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>

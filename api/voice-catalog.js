@@ -27,11 +27,6 @@ module.exports = function handler(req, res) {
 
   const geminiConfigured = Boolean(process.env.GEMINIAPIKEY || process.env.GEMINI_API_KEY);
   const composioConfigured = Boolean(process.env.COMPOSIO_API_KEY);
-  const adminConfigured =
-    typeof process.env.ADMIN_PASSWORD === "string" &&
-    process.env.ADMIN_PASSWORD.length >= 16 &&
-    typeof process.env.ADMIN_SESSION_SECRET === "string" &&
-    process.env.ADMIN_SESSION_SECRET.length >= 32;
 
   return res.status(200).json({
     version: 1,
@@ -49,7 +44,6 @@ module.exports = function handler(req, res) {
       },
       composio: {
         configured: composioConfigured,
-        adminConfigured,
         role: "automation-only",
         note: "Composio connects apps and workflows; it is not a speech synthesis engine."
       }

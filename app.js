@@ -78,13 +78,13 @@ async function checkVoiceEngine() {
       setStatus("Gemini API key Vercel Production Environment मा थपेपछि TTS र Script Generator चल्नेछन्।");
     }
   } catch (_) {
-    // Keep the studio usable if the status endpoint is temporarily unavailable.
-    engineConfigured = true;
+    // Do not claim the engine is ready when its configuration cannot be verified.
+    engineConfigured = false;
     label.textContent = "Gemini TTS · status unavailable";
     dot.style.background = "#f4c77c";
-    setStatus("Voice status जाँच हुन सकेन। चाहनुहुन्छ भने Generate गरेर पुनः प्रयास गर्नुहोस्।");
-    generate.disabled = false;
-    $("#preview").disabled = false;
+    setStatus("Gemini सेवा स्थिति जाँच हुन सकेन। पेज पुनः लोड गरेर फेरि प्रयास गर्नुहोस्।");
+    generate.disabled = true;
+    $("#preview").disabled = true;
   }
 }
 

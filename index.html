@@ -32,7 +32,7 @@
 <body>
 <header class="site-header">
  <a class="brand" href="#" aria-label="Text to Audio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a>
- <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Text to Audio</a><a href="/audio-to-text.html">Audio to Text</a><a href="#audio-library">My Library</a><a href="#tools">Tools</a><a href="#script-generator">AI Script</a></nav>
+ <nav class="main-nav" aria-label="Main navigation"><a href="#tts">Text to Audio</a><a href="/audio-to-text.html">Audio to Text</a><a href="#audio-library">My Library</a><a href="#tools">Tools</a></nav>
  <div class="header-actions"><button id="installApp" class="install-btn" type="button" hidden>＋ Install App</button><a class="header-cta" href="#tts">Get Audio Now <span>↗</span></a></div>
 </header>
 <main>
@@ -95,28 +95,14 @@
  </div>
 </section>
 
-<section class="script-section section-shell" id="script-generator">
- <div class="section-heading"><div><span class="eyebrow">AI RESEARCH & WRITING</span><h2>Need a script first?</h2><p>Enter a topic and create a detailed, researched script, then send it directly to the audio studio.</p></div><span class="ai-mark">✦ AI<br>WRITER</span></div>
- <div class="script-card">
-  <div class="script-form">
-   <div class="script-field full"><label for="scriptTopic">TOPIC / HEADLINE</label><input id="scriptTopic" maxlength="300" placeholder="उदाहरण: नेपालको अर्थतन्त्रमा वैदेशिक रोजगारीको प्रभाव"></div>
-   <div class="script-field full"><label for="scriptContext">WHAT SHOULD THE SCRIPT COVER? <span>OPTIONAL</span></label><textarea id="scriptContext" rows="3" maxlength="2500" placeholder="आफूले चाहेका कोण, घटना, प्रश्न, नाम वा थप निर्देशन लेख्नुहोस्…"></textarea></div>
-   <div class="script-field"><label for="scriptLanguage">SCRIPT LANGUAGE</label><select id="scriptLanguage"><option value="Nepali">नेपाली</option><option value="English">English</option><option value="Hindi">हिन्दी</option></select></div>
-   <div class="script-field"><label for="scriptLength">SCRIPT LENGTH</label><select id="scriptLength"><option value="auto">विषयअनुसार आवश्यक लम्बाइ</option><option value="5">करिब ५ मिनेट</option><option value="10">करिब १० मिनेट</option><option value="15">करिब १५ मिनेट</option><option value="20">करिब २० मिनेट</option><option value="30">करिब ३० मिनेट</option></select></div>
-   <div class="script-field full"><label for="scriptStyle">WRITING STYLE</label><select id="scriptStyle"><option value="natural conversational explainer">प्राकृतिक व्याख्या</option><option value="professional television news report">टेलिभिजन समाचार रिपोर्ट</option><option value="in-depth investigative documentary">अनुसन्धानमूलक Documentary</option><option value="balanced analytical feature">विश्लेषणात्मक रिपोर्ट</option><option value="YouTube presenter narration">YouTube Presenter</option><option value="story-led documentary narration">कथात्मक Documentary</option></select></div>
-   <div class="script-submit full"><div><b>◈ Web-researched facts</b><small>Search grounding · source links · fact-checking notes</small></div><button id="generateScript" type="button">Generate full script <span>↗</span></button></div>
-  </div>
-  <div id="scriptGenStatus" class="script-gen-status" role="status" aria-live="polite">विषय लेखेर विस्तृत स्क्रिप्ट तयार गर्नुहोस्।</div>
-  <div id="scriptGenResult" class="script-gen-result" hidden><div class="script-result-head"><div><span class="result-kicker">✓ SCRIPT READY</span><h3 id="scriptGenTitle">Generated script</h3><small id="scriptGenMeta"></small></div><div class="script-result-actions"><button id="copyScript" type="button">Copy script</button><button id="sendToAudio" type="button">Send to Audio →</button></div></div><article id="scriptGenText" class="script-gen-text"></article><div id="scriptGenSources" class="script-gen-sources" hidden><b>Research sources</b><ol id="scriptGenSourceList"></ol></div><p class="script-disclaimer">प्रसारण वा प्रकाशन गर्नुअघि स्रोत खोलेर तथ्य, नाम, मिति र तथ्याङ्क पुनः जाँच गर्नुहोस्।</p></div>
- </div>
-</section>
+
 
 <section class="features-section" id="features"><div class="section-shell"><div class="center-heading"><span class="eyebrow">MADE FOR EVERY VOICE</span><h2>Create better audio with simple controls</h2><p>Everything you need to turn written words into useful audio.</p></div><div class="feature-grid">
  <article class="feature-card"><span class="feature-icon purple">〰</span><h3>Natural AI voices</h3><p>Generate clear speech with smooth pacing and voice choices for different kinds of narration.</p></article>
  <article class="feature-card"><span class="feature-icon blue">◷</span><h3>Adjustable speaking speed</h3><p>Fine-tune delivery from slower narration to a brisk, natural pace.</p></article>
  <article class="feature-card"><span class="feature-icon green">文</span><h3>Multilingual support</h3><p>Create audio in Nepali, English and Hindi using the available voice models.</p></article>
  <article class="feature-card"><span class="feature-icon orange">↓</span><h3>Audio download</h3><p>Preview your generated voice and save the completed WAV audio file.</p></article>
- <article class="feature-card"><span class="feature-icon pink">✦</span><h3>Script writing assistant</h3><p>Research a topic, create a full narration script and send it to the voice studio.</p></article>
+ 
  <article class="feature-card"><span class="feature-icon teal">▣</span><h3>Phone and desktop ready</h3><p>Use the responsive studio in your browser or install it as an app on supported devices.</p></article>
  </div></div></section>
 
@@ -127,10 +113,10 @@
 <article class="feature-card"><span class="feature-icon green">🇳🇵</span><h3>Nepali Text to Speech</h3><p>Create Nepali narration and voiceovers from Devanagari text.</p><p><a href="/nepali-text-to-speech.html">Explore Nepali Text to Speech →</a></p></article>
 <article class="feature-card"><span class="feature-icon purple">🎙</span><h3>Audio to Text Converter</h3><p>Transcribe live speech from your microphone into editable text in supported browsers.</p><p><a href="/audio-to-text.html">Open Speech to Text →</a></p></article>
 </div></section>
-<section class="faq-section section-shell"><div class="center-heading"><span class="eyebrow">QUICK ANSWERS</span><h2>Frequently asked questions</h2></div><div class="faq-grid"><details><summary>What is text-to-speech?</summary><p>Text-to-speech converts written text into spoken audio using an AI voice model.</p></details><details><summary>Which languages are supported?</summary><p>The current audio generator supports Nepali, English and Hindi.</p></details><details><summary>Can I choose a different voice?</summary><p>Yes. Choose from the available voice models and narration styles in the audio settings.</p></details><details><summary>Can I download my generated audio?</summary><p>Yes. After generation, use the download button to save the WAV audio file.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. The website is responsive and can be installed on supported browsers and devices.</p></details><details><summary>Is the AI script generator included?</summary><p>Yes. Enter a topic, generate a researched script and send it to the audio editor.</p></details></div></section>
+<section class="faq-section section-shell"><div class="center-heading"><span class="eyebrow">QUICK ANSWERS</span><h2>Frequently asked questions</h2></div><div class="faq-grid"><details><summary>What is text-to-speech?</summary><p>Text-to-speech converts written text into spoken audio using an AI voice model.</p></details><details><summary>Which languages are supported?</summary><p>The current audio generator supports Nepali, English and Hindi.</p></details><details><summary>Can I choose a different voice?</summary><p>Yes. Choose from the available voice models and narration styles in the audio settings.</p></details><details><summary>Can I download my generated audio?</summary><p>Yes. After generation, use the download button to save the WAV audio file.</p></details><details><summary>Can I use it on my phone?</summary><p>Yes. The website is responsive and can be installed on supported browsers and devices.</p></details></div></section>
 </main>
 <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 13v6m5-11v16m5-21v26m5-18v10m5-15v20m5-12v4" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span><span>TEXT<span class="brand-light">TO</span>AUDIO</span></a><span>Made for words worth hearing. <a href="/text-to-speech.html">Text to Speech</a> · <a href="/nepali-text-to-speech.html">Nepali TTS</a> · <a href="/audio-to-text.html">Audio to Text</a></span><span>© <span id="year"></span> TEXT TO AUDIO</span></footer>
 <script type="module" src="/app.js"></script>
-<script type="module" src="/script-generator.js"></script>
+
 </body>
 </html>

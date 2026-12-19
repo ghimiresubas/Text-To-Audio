@@ -53,6 +53,41 @@ const sampleText = {
 
 function setStatus(message) { status.textContent = message; }
 
+let engineConfigured = false;
+async function checkVoiceEngine() {
+  const dot = $("#engineDot");
+  const label = $("#engineStatus");
+  generate.disabled = true;
+  $("#preview").disabled = true;
+  label.textContent = "Checking Gemini TTS configuration…";
+  dot.style.background = "#f4c77c";
+  try {
+    const response = await fetch("/api/voice-catalog", { cache: "no-store" });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Voice status unavailable.");
+    engineConfigured = Boolean(data.providers?.gemini?.configured);
+    if (engineConfigured) {
+      label.textContent = "Gemini TTS · configured";
+      dot.style.background = "#36b879";
+      setStatus("Gemini voice engine is configured. Add your script to generate audio.");
+      generate.disabled = !engineConfigured;
+      $("#preview").disabled = !engineConfigured;
+    } else {
+      label.textContent = "Gemini API key · not configured";
+      dot.style.background = "#e0a13a";
+      setStatus("Gemini API key Vercel Production Environment मा थपेपछि TTS र Script Generator चल्नेछन्।");
+    }
+  } catch (_) {
+    // Keep the studio usable if the status endpoint is temporarily unavailable.
+    engineConfigured = true;
+    label.textContent = "Gemini TTS · status unavailable";
+    dot.style.background = "#f4c77c";
+    setStatus("Voice status जाँच हुन सकेन। चाहनुहुन्छ भने Generate गरेर पुनः प्रयास गर्नुहोस्।");
+    generate.disabled = false;
+    $("#preview").disabled = false;
+  }
+}
+
 function updateVoices() {
   voice.innerHTML = "";
   voiceNames.forEach(([id, name]) => {
@@ -199,6 +234,10 @@ async function requestAudio(text, controller) {
 
 async function createAudio(text, save = true) {
   if (busy) return;
+  if (!engineConfigured) {
+    setStatus("Gemini API key Vercel मा configure भएपछि मात्र audio generate गर्न सकिन्छ।");
+    return;
+  }
   busy = true;
   const current = ++requestToken;
   const controller = new AbortController();
@@ -336,10 +375,7 @@ $("#download").addEventListener("click", () => {
 
 $("#year").textContent = new Date().getFullYear();
 updateVoices();
-$("#engineStatus").textContent = "Gemini TTS · ready to test";
-$("#engineDot").style.background = "#f4c77c";
-generate.disabled = false;
-setStatus("Ready. Your script will be sent securely to Gemini for voice generation.");
+checkVoiceEngine();
 
 /* Installable app (PWA) */
 let deferredInstallPrompt = null;

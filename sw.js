@@ -1,5 +1,5 @@
-const CACHE = "text-to-audio-shell-v4";
-const SHELL = ["/", "/index.html", "/style.css", "/app.js", "/script-generator.js", "/manifest.webmanifest", "/icon.svg"];
+const CACHE = "text-to-audio-shell-v5";
+const SHELL = ["/", "/index.html", "/style.css", "/app.js", "/manifest.webmanifest", "/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });

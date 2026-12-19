@@ -33,4 +33,4 @@ All additional providers are expected to return WAV audio to the existing player
 4. Test each provider and language with short, non-sensitive sample text.
 5. Promote to Production only after preview tests pass.
 
-The current repository homepage does not contain a Script Generator interface or API route. This change does not delete or modify any script-generation files; it also does not recreate a Script Generator that is absent from the current main-branch snapshot.
+The Gemini-powered Script Generator interface and its original API route have been restored on this feature branch. They remain separate from the additional TTS provider adapters and continue to use the existing Gemini API key.

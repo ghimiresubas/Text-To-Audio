@@ -701,3 +701,47 @@ renderAudioLibrary();
 player.addEventListener("play", () => $("#resultCard").classList.add("is-playing"));
 player.addEventListener("pause", () => $("#resultCard").classList.remove("is-playing"));
 player.addEventListener("ended", () => $("#resultCard").classList.remove("is-playing"));
+
+
+/* Quick language sample chips and visualizer playback controls */
+document.querySelectorAll("[data-studio-sample]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.studioSample;
+    const samples = {
+      ne: "नमस्कार। यो नेपाली आवाज परीक्षणका लागि तयार गरिएको नमुना पाठ हो। आफ्नो समाचार, रिपोर्ट वा डकुमेन्ट्रीको स्क्रिप्ट यहाँ राख्नुहोस्।",
+      hi: "नमस्कार। यह हिंदी आवाज़ की जाँच के लिए तैयार किया गया नमूना पाठ है। अपना समाचार, रिपोर्ट या डॉक्यूमेंट्री स्क्रिप्ट यहाँ लिखें।",
+      en: "Welcome to Subas Text to Audio. This sample helps you preview your selected voice before generating your audio."
+    };
+    const editor = document.querySelector("#script");
+    if (!editor) return;
+    editor.value = key === "clear" ? "" : samples[key] || "";
+    editor.dispatchEvent(new Event("input", { bubbles: true }));
+    if (key !== "clear") {
+      const lang = document.querySelector("#language");
+      if (lang) lang.value = key === "ne" ? "ne-NP" : key === "hi" ? "hi-IN" : "en-US";
+      lang?.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    editor.focus();
+  });
+});
+const studioPreview = document.querySelector("#studioPreview");
+const studioPlay = document.querySelector("#studioPlay");
+const studioStop = document.querySelector("#studioStop");
+const studioStatus = document.querySelector("#studioVisualStatus");
+const previewButton = document.querySelector("#preview");
+const stopButton = document.querySelector("#stop");
+function studioPreviewVoice() {
+  if (previewButton && !previewButton.disabled) {
+    previewButton.click();
+    if (studioStatus) studioStatus.textContent = "Voice preview requested";
+  } else if (studioStatus) studioStatus.textContent = "पहिले Audio settings मा उपलब्ध Voice छान्नुहोस्।";
+}
+function studioStopVoice() {
+  if (stopButton && !stopButton.disabled) {
+    stopButton.click();
+    if (studioStatus) studioStatus.textContent = "Playback stopped";
+  }
+}
+studioPreview?.addEventListener("click", studioPreviewVoice);
+studioPlay?.addEventListener("click", studioPreviewVoice);
+studioStop?.addEventListener("click", studioStopVoice);

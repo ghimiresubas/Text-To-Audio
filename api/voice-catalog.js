@@ -17,7 +17,8 @@ const GEMINI_VOICES = [
   ["Callirrhoe", "Callirrhoe · Easy & conversational"]
 ];
 
-// No ElevenLabs voice IDs are hard-coded. Available account voices are loaded dynamically.
+// Only these two free premade ElevenLabs voices are exposed in the UI.
+const ELEVENLABS_ALLOWED_VOICES = new Set(["Brian", "Hope"]);
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -50,6 +51,7 @@ module.exports = async function handler(req, res) {
         .filter((item) =>
           item &&
           item.category === "premade" &&
+          ELEVENLABS_ALLOWED_VOICES.has(item.name) &&
           typeof item.voice_id === "string" &&
           item.voice_id.trim() &&
           typeof item.name === "string" &&

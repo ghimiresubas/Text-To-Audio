@@ -670,3 +670,7 @@ $("#clearLibrary")?.addEventListener("click", async () => {
   renderAudioLibrary();
 });
 renderAudioLibrary();
+/* Playback-aware waveform: animate only while the generated/preview audio is playing. */
+player.addEventListener("play", () => $("#resultCard").classList.add("is-playing"));
+player.addEventListener("pause", () => $("#resultCard").classList.remove("is-playing"));
+player.addEventListener("ended", () => $("#resultCard").classList.remove("is-playing"));

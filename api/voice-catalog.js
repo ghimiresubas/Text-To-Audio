@@ -49,6 +49,7 @@ module.exports = async function handler(req, res) {
       const accountVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
         .filter((item) =>
           item &&
+          item.category === "premade" &&
           typeof item.voice_id === "string" &&
           item.voice_id.trim() &&
           typeof item.name === "string" &&
@@ -56,7 +57,7 @@ module.exports = async function handler(req, res) {
         )
         .map((item) => ({
           id: item.voice_id,
-          label: item.name + (item.category ? " · " + item.category : "")
+          label: item.name + " · Free premade"
         }));
       elevenLabsVoices = accountVoices;
     } catch (error) {

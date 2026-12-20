@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/motion-effects.css">
 <link rel="stylesheet" href="/script-generator.css">
 </head>
 <body>
@@ -103,7 +104,7 @@
    <div class="generate-buttons"><button id="preview" class="preview-btn" type="button">▶ Preview voice</button><button id="stop" class="stop-btn" type="button" disabled>Stop</button><button id="generate" class="generate-btn" type="button" disabled>Generate audio <span>↗</span></button></div>
    <div class="status-line" id="status" role="status" aria-live="polite">Your script is processed securely by the voice service.</div>
   </div>
-  <div class="progress-track" id="progressTrack" hidden><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-track" id="progressTrack" hidden aria-label="Audio generation progress"><div class="live-waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="progress-fill" id="progressFill"></div></div>
   <section class="result-card" id="resultCard" hidden>
    <div class="result-heading"><div><span class="result-kicker">✓ AUDIO GENERATED</span><h3>Your audio is ready</h3></div><span class="result-duration" id="duration">WAV AUDIO</span></div>
    <div class="result-waveform" id="resultWaveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>

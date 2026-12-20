@@ -68,6 +68,7 @@ async function checkVoiceEngine() {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Voice status unavailable.");
     providerCatalog = data;
+    await updateVoices();
     const selectedProvider = provider?.value || "gemini";
     const selected = data.providers?.[selectedProvider];
     engineConfigured = Boolean(selected?.configured);
@@ -93,23 +94,41 @@ async function checkVoiceEngine() {
   }
 }
 
-function updateVoices() {
+async function updateVoices() {
   voice.innerHTML = "";
   const selectedProvider = provider?.value || "gemini";
-  const choices = selectedProvider === "gemini"
+  let choices = selectedProvider === "gemini"
     ? voiceNames
-    : [["__default__", "Provider default voice"]];
+    : [[ "__default__", "Provider default voice" ]];
+
+  if (selectedProvider === "elevenlabs") {
+    const configuredVoices = providerCatalog?.providers?.elevenlabs?.voices;
+    if (Array.isArray(configuredVoices) && configuredVoices.length) {
+      choices = configuredVoices.map(item => [item.id, item.label]);
+    }
+  }
+
   choices.forEach(([id, name]) => {
     const option = document.createElement("option");
     option.value = id;
     option.textContent = name;
     voice.append(option);
   });
+
   const note = $("#voiceNote");
   if (note) {
-    note.textContent = selectedProvider === "gemini"
-      ? "Choose from your existing 15 Gemini voices."
-      : "This provider uses its configured default voice. You can set a custom voice ID in Vercel Environment Variables.";
+    if (selectedProvider === "gemini") {
+      note.textContent = "Choose from your existing 15 Gemini voices.";
+    } else if (selectedProvider === "elevenlabs") {
+      const voiceState = providerCatalog?.providers?.elevenlabs;
+      note.textContent = choices.length > 1
+        ? choices.length + " ElevenLabs voices available in your account. Select any voice."
+        : voiceState?.voiceListUnavailable
+          ? "Could not load ElevenLabs voices. Check the API key permissions, then refresh."
+          : "No ElevenLabs voices were returned by this API account.";
+    } else {
+      note.textContent = "This provider uses its configured default voice. You can set a custom voice ID in Vercel Environment Variables.";
+    }
   }
   $("#languageFlag").textContent =
     language.value === "ne-NP" ? "🇳🇵" :

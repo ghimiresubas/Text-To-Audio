@@ -28,7 +28,6 @@ module.exports = async function handler(req, res) {
   }
 
   const geminiConfigured = Boolean(process.env.GEMINIAPIKEY || process.env.GEMINI_API_KEY);
-  const composioConfigured = Boolean(process.env.COMPOSIO_API_KEY);
   const googleCloudConfigured = Boolean(process.env.GOOGLE_CLOUD_TTS_API_KEY);
   const azureConfigured = Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION);
   const pollyConfigured = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
@@ -90,12 +89,7 @@ module.exports = async function handler(req, res) {
       polly: { configured: pollyConfigured, role: "optional", label: "Amazon Polly" },
       elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs", voices: elevenLabsVoices, voiceListUnavailable: elevenLabsVoiceError, voiceListErrorMessage: elevenLabsVoiceErrorMessage },
       cartesia: { configured: cartesiaConfigured, role: "optional", label: "Cartesia" },
-      deepgram: { configured: deepgramConfigured, role: "optional", label: "Deepgram Aura" },
-      composio: {
-        configured: composioConfigured,
-        role: "automation-only",
-        note: "Composio connects apps and workflows; it is not a speech synthesis engine."
-      }
+      deepgram: { configured: deepgramConfigured, role: "optional", label: "Deepgram Aura" }
     },
     notes: [
       "Gemini remains the default provider and its existing 15 voice IDs are unchanged.",

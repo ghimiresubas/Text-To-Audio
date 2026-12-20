@@ -164,7 +164,18 @@ async function synthesizeElevenLabs(text, voice) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error("ElevenLabs is not configured. Add ELEVENLABS_API_KEY in Vercel.");
   const voiceId = voice && voice !== "__default__" ? voice : process.env.ELEVENLABS_VOICE_ID;
-  if (!voiceId) throw new Error("Select an ElevenLabs voice from the available voice list.");
+  if (!voiceId) throw new Error("Select a free ElevenLabs voice from the available voice list.");
+  // Enforce the same free premade-voice allowlist used by /api/voice-catalog.
+  const catalogueResponse = await fetch("https://api.elevenlabs.io/v2/voices?page_size=100", {
+    headers: { "xi-api-key": key }
+  });
+  if (!catalogueResponse.ok) await responseError(catalogueResponse, "Could not verify free ElevenLabs voice access.");
+  const catalogue = await catalogueResponse.json();
+  const freeVoice = (Array.isArray(catalogue.voices) ? catalogue.voices : [])
+    .some(item => item && item.voice_id === voiceId && item.category === "premade");
+  if (!freeVoice) {
+    throw new Error("This ElevenLabs voice is not available on the Free API plan. Select a Free premade voice from the voice list.");
+  }
   const url = "https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId) + "?output_format=pcm_22050";
   const response = await fetch(url, {
     method: "POST",

@@ -965,3 +965,74 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   .hero:before { animation: none !important; }
 }
+
+
+/* ===== SUBAS TEXT TO AUDIO — MAIN WEBSITE LIGHT GLASS UPDATE ===== */
+:root {
+  color-scheme: light;
+  --ink:#17243b; --fg:#17243b; --muted:#64748b;
+  --line:rgba(55,83,125,.16); --soft:#edf4fb;
+  --blue:#2864c8; --blue-dark:#1f55b4; --accent:#2864c8;
+  --accent-fg:#fff; --accent-soft:rgba(40,100,200,.10);
+  --glass:rgba(255,255,255,.78); --glass-hi:rgba(255,255,255,.92);
+  --field:rgba(255,255,255,.94);
+  --shadow:0 18px 48px rgba(39,72,120,.12);
+}
+html,body{background:#eaf2fa!important;color:#17243b!important;color-scheme:light!important}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(117,165,225,.22),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(166,207,239,.24),transparent 34%),linear-gradient(180deg,#f3f7fc 0%,#eaf2fa 55%,#f4f7fb 100%)!important;background-attachment:fixed}
+.site-header{background:rgba(247,250,254,.86)!important;border-bottom:1px solid rgba(55,83,125,.13)!important;backdrop-filter:blur(22px)}
+.brand,.site-footer .brand{color:#17243b!important}
+.brand-mark{color:#2864c8!important;background:linear-gradient(145deg,#fff,#e5effb)!important;box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(40,100,200,.12)!important}
+.main-nav a{color:#52647e!important}
+.main-nav a:hover{color:#1f55b4!important}
+.header-cta,.primary-link,.generate-btn,.download-btn,.script-submit button,.script-result-actions button{background:linear-gradient(115deg,#2864c8,#4c8cdb)!important;color:#fff!important;box-shadow:0 9px 24px rgba(40,100,200,.2)!important}
+.hero{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(231,241,252,.88))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 22px 60px rgba(48,82,130,.13),inset 0 1px 0 #fff!important}
+.hero h1,.section-heading h2,.center-heading h2,.language-copy h2,.feature-card h3{color:#17243b!important}
+.hero h1 span,.language-copy h2 span{background:linear-gradient(95deg,#2864c8,#54a4cb)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero-copy>p,.hero-proof,.section-heading p,.center-heading>p,.language-copy p{color:#60718a!important}
+.hero-proof b{color:#17243b!important}
+.visual-card,.floating-note{color:#17243b!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 18px 48px rgba(48,82,130,.15)!important;backdrop-filter:blur(18px)}
+.visual-top,.visual-bottom small{color:#687992!important}
+.visual-bottom{border-top-color:rgba(55,83,125,.13)!important}
+.visual-bottom b{color:#17243b!important}
+.visual-wave i{background:linear-gradient(180deg,#3678d1,#78b7dc)!important}
+.play-disc{background:rgba(40,100,200,.11)!important;color:#2864c8!important}
+.section-shell,.tts-section,.languages-section,.faq-section{color:#17243b}
+.tts-card,.script-card,.script-gen-card,.feature-card,.faq-grid details,.language-item,.audio-library,.result-card{color:#17243b!important;background:rgba(255,255,255,.76)!important;border:1px solid rgba(255,255,255,.94)!important;box-shadow:0 16px 42px rgba(43,75,120,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;backdrop-filter:blur(18px)}
+.text-panel textarea,.script-field input,.script-field textarea,.script-field select,.select-wrap,.select-wrap select,.setting-field select{color:#17243b!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(55,83,125,.17)!important}
+.text-panel textarea::placeholder,.script-field input::placeholder,.script-field textarea::placeholder{color:#8b9ab0!important}
+.panel-heading label,.setting-field>label,.speed-line label,.script-field label{color:#536783!important}
+.counter,.text-tools>span,.field-hint,.settings-title small,.range-ends{color:#71819a!important}
+.text-tools{border-top-color:rgba(55,83,125,.13)!important}
+.text-tool,.utility-btn,.chip{color:#435773!important;background:rgba(239,245,252,.9)!important;border:1px solid rgba(55,83,125,.14)!important}
+.text-tool:hover,.utility-btn:hover{color:#1f55b4!important;background:#e8f1fc!important}
+.settings-panel,.generate-area{background:rgba(237,244,251,.72)!important;border-top-color:rgba(55,83,125,.13)!important}
+.settings-title b,.result-heading h3,.faq-grid summary{color:#17243b!important}
+.settings-icon{color:#2864c8!important;background:rgba(40,100,200,.1)!important}
+.select-wrap select option,.script-field select option{background:#fff!important;color:#17243b!important}
+.speed-line b,.result-kicker,.eyebrow{color:#2864c8!important}
+.speed-setting input{accent-color:#2864c8!important}
+.engine-status,.status-line{color:#64748b!important}
+.preview-btn,.stop-btn{color:#405571!important;background:#edf3fa!important;border:1px solid rgba(55,83,125,.16)!important}
+.stop-btn{color:#b64b55!important}
+.progress-track{background:#dce7f3!important}
+.progress-fill{background:linear-gradient(90deg,#2864c8,#62b6cf)!important}
+.result-card{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(235,247,246,.88))!important;border-color:rgba(74,170,145,.22)!important}
+.result-heading h3{color:#17243b!important}
+.result-duration,.result-download,.privacy-note{color:#64748b!important}
+.features-section{background:linear-gradient(180deg,rgba(238,245,252,.7),rgba(245,248,252,.88))!important}
+.feature-card p,.faq-grid details p,.language-item small{color:#64748b!important}
+.language-item{background:rgba(255,255,255,.78)!important}
+.language-ready{color:#168260!important;background:rgba(36,170,125,.1)!important}
+.faq-grid details{background:rgba(255,255,255,.78)!important}
+.faq-grid summary:after{color:#2864c8!important}
+.script-gen-status{color:#52647e!important;background:#edf3fa!important}
+.script-gen-text{color:#263750!important;background:#f8fbff!important;border-color:rgba(55,83,125,.16)!important}
+.script-gen-sources{color:#405571!important;border-color:rgba(55,83,125,.16)!important}
+.script-gen-sources a{color:#2864c8!important}
+.site-footer{color:#71819a!important;border-top-color:rgba(55,83,125,.15)!important}
+@media(max-width:650px){
+ .site-header{background:rgba(247,250,254,.94)!important}
+ .hero{border-radius:22px!important}
+ .tts-card,.script-gen-card,.feature-card,.faq-grid details{box-shadow:0 12px 30px rgba(43,75,120,.09)!important}
+}

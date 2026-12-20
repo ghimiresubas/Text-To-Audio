@@ -68,6 +68,18 @@ async function checkVoiceEngine() {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Voice status unavailable.");
     providerCatalog = data;
+    // Only show TTS engines configured on this deployment.
+    if (provider) {
+      [...provider.options].forEach(option => {
+        const engine = data.providers?.[option.value];
+        option.hidden = !engine?.configured;
+        option.disabled = !engine?.configured;
+      });
+      if (!data.providers?.[provider.value]?.configured) {
+        const available = [...provider.options].find(option => data.providers?.[option.value]?.configured);
+        if (available) provider.value = available.value;
+      }
+    }
     await updateVoices();
     const selectedProvider = provider?.value || "gemini";
     const selected = data.providers?.[selectedProvider];
@@ -361,9 +373,6 @@ script.addEventListener("input", () => {
 });
 speed.addEventListener("input", () => {
   $("#speedValue").textContent = Number(speed.value).toFixed(2) + "×";
-});
-style.addEventListener("change", () => {
-  $("#speedValue").textContent = "AI guided";
 });
 $("#sample").addEventListener("click", () => {
   script.value = sampleText[language.value];

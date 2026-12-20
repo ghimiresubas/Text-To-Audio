@@ -1,0 +1,152 @@
+
+/* SUBAS TEXT TO AUDIO — desktop studio layout refinement */
+:root {
+  --studio-max: 1440px;
+  --studio-gutter: clamp(24px, 4vw, 64px);
+}
+html { scroll-padding-top: 100px; }
+body { min-width: 320px; }
+.site-header {
+  width: min(100% - 48px, var(--studio-max));
+  max-width: var(--studio-max);
+  height: 82px;
+  padding: 0 var(--studio-gutter);
+  margin: 0 auto;
+  border: 1px solid rgba(166,157,255,.12);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+}
+.main-nav { gap: clamp(18px, 2vw, 32px); }
+.main-nav a { font-size: 13px; white-space: nowrap; }
+.hero {
+  width: min(100% - 48px, var(--studio-max));
+  max-width: var(--studio-max);
+  min-height: 560px;
+  margin: 26px auto 68px;
+  padding: clamp(52px, 6vw, 88px) var(--studio-gutter);
+  grid-template-columns: minmax(0, 1.02fr) minmax(420px, .98fr);
+  gap: clamp(42px, 5vw, 84px);
+  border-radius: 30px;
+}
+.hero-copy { max-width: 690px; }
+.hero h1 { max-width: 720px; font-size: clamp(50px, 5vw, 74px); line-height: 1.06; }
+.hero-copy > p { max-width: 600px; font-size: 16px; }
+.hero-visual { min-height: 410px; }
+.visual-card { width: min(100%, 510px); padding: 30px 32px; border-radius: 22px; }
+.visual-wave { height: 130px; gap: 6px; }
+.visual-wave i { width: 6px; }
+.section-shell {
+  width: min(100% - 64px, 1360px);
+  max-width: 1360px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.script-gen-wrap {
+  width: min(100% - 64px, 1360px);
+  max-width: 1360px;
+  margin: 0 auto 76px;
+  padding: 38px;
+  border: 1px solid rgba(164,151,255,.15);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 100% 0,rgba(112,83,210,.12),transparent 42%),linear-gradient(145deg,rgba(18,21,36,.96),rgba(10,13,23,.96));
+  box-shadow: 0 26px 80px rgba(0,0,0,.22);
+}
+.script-gen-heading { margin-bottom: 26px; }
+.script-gen-heading h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.15; }
+.script-gen-heading p { max-width: 720px; line-height: 1.8; }
+.script-gen-card { padding: 28px; border-radius: 20px; }
+.script-gen-form { gap: 20px; }
+.script-gen-field input, .script-gen-field textarea, .script-gen-field select {
+  min-height: 48px;
+  padding: 13px 15px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.script-gen-field textarea { min-height: 112px; }
+.script-gen-submit { padding-top: 8px; }
+.script-gen-submit button { min-height: 48px; padding: 13px 20px; }
+.tts-section { padding-top: 24px; padding-bottom: 90px; }
+.section-heading { margin-bottom: 26px; }
+.section-heading h2 { font-size: clamp(30px, 3vw, 42px); }
+.section-heading p { font-size: 14px; }
+.tts-card { border-radius: 24px; }
+.text-panel { padding: 30px 34px 22px; }
+.text-panel textarea { min-height: 280px; height: 280px; padding: 20px 0; font-size: 16px; line-height: 1.85; }
+.editor-utility { padding-top: 14px; }
+.editor-tools { display:flex; flex-wrap:wrap; gap:9px; }
+.settings-panel {
+  grid-template-columns: minmax(150px,.8fr) repeat(4,minmax(0,1fr));
+  gap: 20px;
+  padding: 26px 34px 28px;
+  align-items: start;
+}
+.settings-title { min-height: 46px; }
+.setting-field > label { font-size: 10px; }
+.select-wrap { min-height: 46px; border-radius: 9px; padding: 0 12px; }
+.select-wrap select { font-size: 12px; }
+.field-hint { font-size: 10px; line-height: 1.5; }
+.generate-area {
+  display:grid;
+  grid-template-columns: minmax(180px,1fr) auto minmax(210px,1fr);
+  gap: 18px;
+  padding: 24px 34px 26px;
+}
+.generate-buttons { justify-content:center; gap:10px; }
+.generate-buttons button { min-height: 48px; padding: 12px 18px; font-size: 11px; }
+.status-line { text-align:right; margin:0; }
+.progress-track { margin: 0 34px 18px; }
+.result-card { margin: 0 34px 28px; padding: 28px; border-radius: 18px; }
+.result-waveform { height: 78px; }
+.result-card audio { height: 46px; }
+.audio-library { padding-top: 38px; }
+.library-toolbar { margin: 16px 0; }
+.features-section { padding: 90px 0; }
+.feature-grid { gap: 20px; }
+.feature-card { min-height: 190px; padding: 28px; border-radius: 18px; }
+.feature-card h3 { font-size: 15px; }
+.feature-card p { font-size: 12px; line-height: 1.8; }
+.languages-section { padding-top: 90px; padding-bottom: 90px; gap: 90px; }
+.language-copy h2 { font-size: clamp(38px,4vw,52px); }
+.language-item { padding: 19px 22px; }
+.faq-section { padding-top: 24px; padding-bottom: 90px; }
+.faq-grid { gap: 14px; }
+.faq-grid details { padding: 18px 20px; }
+.faq-grid summary { font-size: 13px; }
+.faq-grid details p { font-size: 12px; line-height: 1.8; }
+.site-footer { width: min(100% - 64px, 1360px); max-width: 1360px; padding: 26px 0; }
+@media (max-width: 1150px) {
+  .site-header { width: calc(100% - 32px); padding: 0 22px; }
+  .main-nav { gap: 14px; }
+  .main-nav a { font-size: 11px; }
+  .hero { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .settings-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .settings-title { grid-column: 1/-1; }
+  .generate-area { grid-template-columns: 1fr auto; }
+  .status-line { grid-column: 1/-1; text-align:left; }
+}
+@media (max-width: 760px) {
+  .site-header { width:100%; border-radius:0; }
+  .hero { width:100%; margin:0 auto 42px; border-radius:0 0 22px 22px; display:block; min-height:0; padding:48px 22px 36px; }
+  .hero h1 { font-size: clamp(38px,9vw,54px); }
+  .hero-visual { min-height:270px; margin-top:28px; }
+  .visual-card { width:min(92%,420px); }
+  .section-shell,.script-gen-wrap { width:calc(100% - 34px); padding-left:0; padding-right:0; }
+  .script-gen-wrap { padding:20px; margin-bottom:52px; }
+  .script-gen-card { padding:17px; }
+  .settings-panel { grid-template-columns:repeat(2,minmax(0,1fr)); padding:18px 16px; }
+  .settings-title { grid-column:1/-1; }
+  .generate-area { display:flex; flex-direction:column; align-items:stretch; padding:17px; }
+  .generate-buttons { display:grid; grid-template-columns:1fr 1fr; }
+  .generate-btn { grid-column:1/-1; }
+  .status-line { text-align:left; }
+  .text-panel { padding:18px 16px; }
+  .text-panel textarea { min-height:180px; height:180px; }
+  .result-card { margin:0 15px 16px; padding:16px; }
+  .features-section { padding:58px 0; }
+  .languages-section { padding-top:58px; padding-bottom:58px; gap:24px; }
+  .site-footer { width:calc(100% - 34px); }
+}
+@media (max-width: 420px) {
+  .settings-panel { grid-template-columns:1fr; }
+  .settings-title { grid-column:auto; }
+}

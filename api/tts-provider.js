@@ -46,11 +46,19 @@ async function responseError(response, fallback) {
   let message = fallback;
   try {
     const parsed = JSON.parse(raw);
-    message = parsed.error?.message || parsed.message || parsed.detail || fallback;
+    const detail = parsed.detail;
+    const nestedDetail = detail && typeof detail === "object"
+      ? (detail.message || detail.error || detail.detail || detail.code || detail.type)
+      : detail;
+    const nestedError = parsed.error && typeof parsed.error === "object"
+      ? (parsed.error.message || parsed.error.detail || parsed.error.code)
+      : parsed.error;
+    message = nestedError || parsed.message || nestedDetail || fallback;
+    if (typeof message !== "string") message = JSON.stringify(message);
   } catch {
     if (raw) message = raw.slice(0, 500);
   }
-  const error = new Error(message);
+  const error = new Error(String(message));
   error.status = response.status;
   throw error;
 }

@@ -163,7 +163,8 @@ async function synthesizePolly(text, language, voice) {
 async function synthesizeElevenLabs(text, voice) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error("ElevenLabs is not configured. Add ELEVENLABS_API_KEY in Vercel.");
-  const voiceId = (voice && voice !== "__default__" ? voice : process.env.ELEVENLABS_VOICE_ID) || "JBFqnCBsd6RMkjVDRZzb";
+  const voiceId = voice && voice !== "__default__" ? voice : process.env.ELEVENLABS_VOICE_ID;
+  if (!voiceId) throw new Error("Select an ElevenLabs voice from the available voice list.");
   const url = "https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voiceId) + "?output_format=pcm_22050";
   const response = await fetch(url, {
     method: "POST",

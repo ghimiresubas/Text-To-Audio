@@ -47,15 +47,13 @@ module.exports = async function handler(req, res) {
         throw new Error("ElevenLabs API returned HTTP " + voiceResponse.status + (safeDetail ? ": " + safeDetail : ""));
       }
       const voiceData = await voiceResponse.json();
-      const allowedElevenLabsVoiceNames = new Set([
-        "Mark", "Brittney", "Hope", "Clyde", "Bill", "Chris"
-      ]);
       const accountVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
         .filter((item) =>
           item &&
           typeof item.voice_id === "string" &&
+          item.voice_id.trim() &&
           typeof item.name === "string" &&
-          allowedElevenLabsVoiceNames.has(item.name.trim())
+          item.name.trim()
         )
         .map((item) => ({
           id: item.voice_id,

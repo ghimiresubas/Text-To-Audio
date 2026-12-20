@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
         .filter((item) =>
           item &&
           item.category === "premade" &&
-          ELEVENLABS_ALLOWED_VOICES.has(item.name) &&
+          Array.from(ELEVENLABS_ALLOWED_VOICES).some(name => item.name.trim().toLowerCase() === name.toLowerCase() || item.name.trim().toLowerCase().startsWith(name.toLowerCase() + " -")) &&
           typeof item.voice_id === "string" &&
           item.voice_id.trim() &&
           typeof item.name === "string" &&

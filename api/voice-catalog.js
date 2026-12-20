@@ -33,12 +33,17 @@ module.exports = async function handler(req, res) {
   const elevenLabsConfigured = Boolean(process.env.ELEVENLABS_API_KEY);
   let elevenLabsVoices = [];
   let elevenLabsVoiceError = false;
+  let elevenLabsVoiceErrorMessage = "";
   if (elevenLabsConfigured) {
     try {
       const voiceResponse = await fetch("https://api.elevenlabs.io/v2/voices?page_size=100", {
         headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY }
       });
-      if (!voiceResponse.ok) throw new Error("ElevenLabs voice list unavailable");
+      if (!voiceResponse.ok) {
+        const detail = await voiceResponse.text().catch(() => "");
+        const safeDetail = detail.slice(0, 500);
+        throw new Error("ElevenLabs API returned HTTP " + voiceResponse.status + (safeDetail ? ": " + safeDetail : ""));
+      }
       const voiceData = await voiceResponse.json();
       elevenLabsVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
         .filter((item) => item && typeof item.voice_id === "string" && typeof item.name === "string")
@@ -49,6 +54,8 @@ module.exports = async function handler(req, res) {
     } catch (error) {
       elevenLabsVoiceError = true;
       console.error("ElevenLabs voice catalogue unavailable:", error.message);
+      // Keep a safe, actionable status for the UI; never expose the API key.
+      elevenLabsVoiceErrorMessage = error.message;
     }
   }
 
@@ -72,7 +79,7 @@ module.exports = async function handler(req, res) {
       googleCloud: { configured: googleCloudConfigured, role: "optional", label: "Google Cloud TTS" },
       azure: { configured: azureConfigured, role: "optional", label: "Microsoft Azure TTS" },
       polly: { configured: pollyConfigured, role: "optional", label: "Amazon Polly" },
-      elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs", voices: elevenLabsVoices, voiceListUnavailable: elevenLabsVoiceError },
+      elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs", voices: elevenLabsVoices, voiceListUnavailable: elevenLabsVoiceError, voiceListErrorMessage: elevenLabsVoiceErrorMessage },
       cartesia: { configured: cartesiaConfigured, role: "optional", label: "Cartesia" },
       deepgram: { configured: deepgramConfigured, role: "optional", label: "Deepgram Aura" },
       composio: {

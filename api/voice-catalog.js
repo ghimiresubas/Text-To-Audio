@@ -17,6 +17,11 @@ const GEMINI_VOICES = [
   ["Callirrhoe", "Callirrhoe · Easy & conversational"]
 ];
 
+// A user-supplied ElevenLabs voice URL/ID. The voice ID is public, not an API key.
+const CUSTOM_ELEVENLABS_VOICES = [
+  { id: "Wo7PeARZInemS6bTT4xW", label: "Custom Voice · Wo7PeARZInemS6bTT4xW" }
+];
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -31,7 +36,7 @@ module.exports = async function handler(req, res) {
   const azureConfigured = Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION);
   const pollyConfigured = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
   const elevenLabsConfigured = Boolean(process.env.ELEVENLABS_API_KEY);
-  let elevenLabsVoices = [];
+  let elevenLabsVoices = [...CUSTOM_ELEVENLABS_VOICES];
   let elevenLabsVoiceError = false;
   let elevenLabsVoiceErrorMessage = "";
   if (elevenLabsConfigured) {
@@ -48,7 +53,7 @@ module.exports = async function handler(req, res) {
       const allowedElevenLabsVoiceNames = new Set([
         "Mark", "Brittney", "Hope", "Clyde", "Bill", "Chris"
       ]);
-      elevenLabsVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
+      const accountVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
         .filter((item) =>
           item &&
           typeof item.voice_id === "string" &&
@@ -59,6 +64,8 @@ module.exports = async function handler(req, res) {
           id: item.voice_id,
           label: item.name + (item.category ? " · " + item.category : "")
         }));
+      const knownIds = new Set(elevenLabsVoices.map((voice) => voice.id));
+      elevenLabsVoices.push(...accountVoices.filter((voice) => !knownIds.has(voice.id)));
     } catch (error) {
       elevenLabsVoiceError = true;
       console.error("ElevenLabs voice catalogue unavailable:", error.message);

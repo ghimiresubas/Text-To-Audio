@@ -172,7 +172,7 @@ async function synthesizeElevenLabs(text, voice) {
   if (!catalogueResponse.ok) await responseError(catalogueResponse, "Could not verify free ElevenLabs voice access.");
   const catalogue = await catalogueResponse.json();
   const freeVoice = (Array.isArray(catalogue.voices) ? catalogue.voices : [])
-    .some(item => item && item.voice_id === voiceId && item.category === "premade");
+    .some(item => item && item.voice_id === voiceId && item.category === "premade" && ["Brian", "Hope"].includes(item.name));
   if (!freeVoice) {
     throw new Error("This ElevenLabs voice is not available on the Free API plan. Select a Free premade voice from the voice list.");
   }

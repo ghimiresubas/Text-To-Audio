@@ -431,8 +431,16 @@ let deferredInstallPrompt = null;
 const installButton = document.getElementById("installApp");
 const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 if ("serviceWorker" in navigator && location.protocol === "https:") {
+  let refreshingForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshingForUpdate) return;
+    refreshingForUpdate = true;
+    window.location.reload();
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("App offline support unavailable:", error));
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then(registration => registration.update())
+      .catch(error => console.warn("App offline support unavailable:", error));
   });
 }
 if (installButton && !isStandalone) {

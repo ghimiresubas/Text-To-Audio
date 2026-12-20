@@ -62,3 +62,10 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(105,75,190,.10),transpare
 .script-gen-field label{color:#aab4cc}
 @media(max-width:650px){.site-header{background:rgba(8,10,17,.86)}.progress-track{margin-left:15px;margin-right:15px}.result-card{background:linear-gradient(145deg,#151a2a,#101522)}}
 @media(prefers-reduced-motion:reduce){body,.visual-wave i,.result-waveform i{animation:none!important}.tts-card,.script-gen-card,.feature-card,.language-item,.faq-grid details,.visual-card{transition:none!important}.tts-card:hover,.script-gen-card:hover,.feature-card:hover,.language-item:hover,.faq-grid details:hover,.visual-card:hover{transform:none}}
+
+.live-waveform{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;opacity:0;transition:opacity .25s}
+.progress-track.is-active .live-waveform{opacity:1}
+.live-waveform i{width:3px;height:var(--live-h,30%);border-radius:5px;background:linear-gradient(180deg,#56dce1,#a17bff);animation:liveAudioBars .72s ease-in-out infinite alternate;animation-delay:var(--live-d,0s);box-shadow:0 0 8px rgba(137,112,255,.2)}
+.live-waveform i:nth-child(3n){--live-h:75%;--live-d:-.4s}.live-waveform i:nth-child(4n){--live-h:42%;--live-d:-.2s}.live-waveform i:nth-child(5n){--live-h:92%;--live-d:-.6s}.live-waveform i:nth-child(7n){--live-h:55%;--live-d:-.1s}
+@keyframes liveAudioBars{from{transform:scaleY(.22);opacity:.38}to{transform:scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.live-waveform i{animation:none;transform:scaleY(.65)}}

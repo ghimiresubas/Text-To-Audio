@@ -76,8 +76,17 @@
 <section class="tts-section section-shell" id="tts">
  <div class="section-heading"><div><span class="eyebrow">TEXT TO SPEECH STUDIO</span><h2>Generate your audio from text</h2><p>Paste your script, personalize the voice and listen to the result.</p></div><span class="free-pill"><span></span> Free to try</span></div>
  <div class="tts-card">
+  <aside class="studio-visual-panel" aria-label="Audio visualizer and playback controls">
+    <div class="studio-visual-heading"><span class="studio-kicker">SUBAS AUDIO STUDIO</span><span class="studio-live-dot"></span></div>
+    <div class="studio-orb" id="studioOrb"><div class="studio-orb-core"><span class="studio-orb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><button id="studioPlay" type="button" aria-label="Preview voice">▶</button></div>
+    <h3>Audio Visualizer</h3><p class="studio-visual-hint">आफ्नो आवाज Preview वा Generate गरेर सुन्नुहोस्।</p>
+    <div class="studio-transport"><button id="studioPreview" type="button">▶ Preview</button><button id="studioStop" type="button">■ Stop</button></div>
+    <div class="studio-visual-status" id="studioVisualStatus" aria-live="polite">Ready to create audio</div>
+    <div class="studio-mini-note">Generated audio player तल उपलब्ध हुन्छ।</div>
+  </aside>
   <div class="text-panel">
    <div class="panel-heading"><label for="script">YOUR TEXT</label><span class="counter"><b id="count">0</b> / 20,000</span></div>
+   <div class="studio-language-chips" aria-label="Quick text samples"><button type="button" data-studio-sample="ne">नेपाली</button><button type="button" data-studio-sample="hi">हिन्दी</button><button type="button" data-studio-sample="en">English</button><button type="button" data-studio-sample="clear">Clear</button></div>
    <textarea id="script" maxlength="20000" placeholder="Type or paste your text here…&#10;&#10;यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस् वा टाँस्नुहोस्।"></textarea>
    <div class="text-tools"><span>ⓘ Add punctuation and paragraph breaks for natural pauses.</span><div><button id="sample" type="button" class="text-tool">Try sample</button><button id="clear" type="button" class="text-tool">Clear text</button></div></div>
    <div class="editor-utility" aria-label="Text workspace tools">

@@ -17,7 +17,7 @@ const GEMINI_VOICES = [
   ["Callirrhoe", "Callirrhoe · Easy & conversational"]
 ];
 
-module.exports = function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (req.method !== "GET") {
@@ -31,6 +31,27 @@ module.exports = function handler(req, res) {
   const azureConfigured = Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION);
   const pollyConfigured = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
   const elevenLabsConfigured = Boolean(process.env.ELEVENLABS_API_KEY);
+  let elevenLabsVoices = [];
+  let elevenLabsVoiceError = false;
+  if (elevenLabsConfigured) {
+    try {
+      const voiceResponse = await fetch("https://api.elevenlabs.io/v2/voices?page_size=100", {
+        headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY }
+      });
+      if (!voiceResponse.ok) throw new Error("ElevenLabs voice list unavailable");
+      const voiceData = await voiceResponse.json();
+      elevenLabsVoices = (Array.isArray(voiceData.voices) ? voiceData.voices : [])
+        .filter((item) => item && typeof item.voice_id === "string" && typeof item.name === "string")
+        .map((item) => ({
+          id: item.voice_id,
+          label: item.name + (item.category ? " · " + item.category : "")
+        }));
+    } catch (error) {
+      elevenLabsVoiceError = true;
+      console.error("ElevenLabs voice catalogue unavailable:", error.message);
+    }
+  }
+
   const cartesiaConfigured = Boolean(process.env.CARTESIA_API_KEY);
   const deepgramConfigured = Boolean(process.env.DEEPGRAM_API_KEY);
 
@@ -51,7 +72,7 @@ module.exports = function handler(req, res) {
       googleCloud: { configured: googleCloudConfigured, role: "optional", label: "Google Cloud TTS" },
       azure: { configured: azureConfigured, role: "optional", label: "Microsoft Azure TTS" },
       polly: { configured: pollyConfigured, role: "optional", label: "Amazon Polly" },
-      elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs" },
+      elevenlabs: { configured: elevenLabsConfigured, role: "optional", label: "ElevenLabs", voices: elevenLabsVoices, voiceListUnavailable: elevenLabsVoiceError },
       cartesia: { configured: cartesiaConfigured, role: "optional", label: "Cartesia" },
       deepgram: { configured: deepgramConfigured, role: "optional", label: "Deepgram Aura" },
       composio: {

@@ -1,26 +1,16 @@
-# TEXT TO AUDIO — Backend foundation
+# TEXT TO AUDIO — Project notes
 
-## Current state
-- The existing browser-based SanoTTS engine and website UI are unchanged.
-- `/api/tts` is a serverless POST endpoint scaffold with input validation and no-store/security headers.
-- The endpoint intentionally returns `503 TTS_PROVIDER_NOT_CONFIGURED` until a compatible provider is selected and its terms are checked.
-- No Google AI Studio/Gemini request is made. The existing `GEMINIAPIKEY` environment variable is not read, exposed, or modified.
+## Main application
+- The production homepage is `index.html`.
+- The primary Text-to-Speech interface is powered by `app.js` and the server-side `/api/tts` endpoint.
+- Gemini is the default provider. Its API key is read only by the server from `GEMINIAPIKEY` or `GEMINI_API_KEY`.
+- Optional speech providers are isolated behind `/api/tts-provider`; they appear in the interface only when their server-side credentials are configured.
+- Voice availability and provider limits depend on the connected provider account.
 
-## Request shape
-```json
-{
-  "text": "नमस्कार।",
-  "language": "ne-NP"
-}
-```
+## Security
+- Keep all provider credentials in Vercel server-side Environment Variables.
+- Never put API keys in browser code, HTML, public JSON, or Git commits.
+- The voice catalogue endpoint reports configuration status and available voice labels, never provider secrets.
 
-Supported language codes: `ne-NP`, `en-US`, `hi-IN`.
-
-## Before enabling a provider
-1. Confirm that the provider permits the account holder's age and intended use.
-2. Review the provider's current API documentation, privacy terms, pricing and free-tier limits.
-3. Implement its exact request/response contract server-side in `api/tts.js`.
-4. Store credentials only as Vercel server-side environment variables. Never put them in `app.js`, HTML, or browser-visible configuration.
-5. Test the endpoint and generated audio before connecting the frontend.
-
-Until those steps are completed, use the existing browser-based voice generation on the website. This scaffold is not itself a natural-voice generator.
+## Supported languages
+The main studio offers Nepali (`ne-NP`), English (`en-US`) and Hindi (`hi-IN`). Provider support varies by language.

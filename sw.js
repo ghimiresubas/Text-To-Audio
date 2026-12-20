@@ -1,4 +1,4 @@
-const CACHE = "text-to-audio-shell-v6";
+const CACHE = "text-to-audio-shell-v7";
 const SHELL = ["/", "/index.html", "/style.css", "/app.js", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", event => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", event => {
   // cannot keep showing an older layout after a production update.
   const isPageOrStyle =
     request.mode === "navigate" ||
-    /\\.(?:html|css|js|webmanifest)$/i.test(url.pathname);
+    /\.(?:html|css|js|webmanifest)$/i.test(url.pathname);
 
   if (isPageOrStyle) {
     event.respondWith(

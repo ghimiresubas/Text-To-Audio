@@ -266,6 +266,8 @@ async function createAudio(text, save = true) {
   $("#preview").disabled = true;
   stop.disabled = false;
   $("#progressTrack").hidden = false;
+  $("#progressTrack").classList.add("is-active");
+  $("#progressTrack").setAttribute("aria-label", save ? "Generating audio waveform" : "Preparing voice preview");
   $("#progressFill").style.width = "0%";
   $("#resultCard").hidden = true;
   generatedBlob = null;
@@ -275,6 +277,7 @@ async function createAudio(text, save = true) {
   try {
     for (let i = 0; i < chunks.length; i++) {
       if (current !== requestToken) throw new Error("cancelled");
+      $("#progressTrack").classList.add("is-active");
       setStatus("Generating natural voice · " + (i + 1) + " of " + chunks.length + " parts…");
       $("#progressFill").style.width = Math.round(i / chunks.length * 100) + "%";
       audioParts.push(await requestAudio(chunks[i], controller));
@@ -302,6 +305,7 @@ async function createAudio(text, save = true) {
       setStatus("Voice preview ready.");
     }
     player.play().catch(() => {});
+    $("#resultCard").classList.add("has-audio");
     $("#progressFill").style.width = "100%";
   } catch (error) {
     if (error.name === "AbortError" || error.message === "cancelled") {
@@ -317,7 +321,7 @@ async function createAudio(text, save = true) {
       generate.disabled = false;
       $("#preview").disabled = false;
       stop.disabled = true;
-      setTimeout(() => { $("#progressTrack").hidden = true; }, 900);
+      setTimeout(() => { $("#progressTrack").hidden = true; $("#progressTrack").classList.remove("is-active"); }, 900);
     }
   }
 }
@@ -385,6 +389,7 @@ stop.addEventListener("click", () => {
   stop.disabled = true;
   setStatus("Generation stopped.");
   $("#progressTrack").hidden = true;
+  $("#progressTrack").classList.remove("is-active");
 });
 $("#download").addEventListener("click", () => {
   if (!generatedBlob) return;
